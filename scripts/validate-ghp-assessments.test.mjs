@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateGhpAssessments} from './validate-ghp-assessments.mjs';
+const task = (n) => `### Assessment ${n} — Example\n\n**Outcome:** O. **Input:** I. **Task:** T. **Evidence:** E. **Accept when:** A.\n`;
+const valid = [1,2,3,4,5,6].map(task).join('\n');
+const failsSequence = (value) => assert.ok(validateGhpAssessments(value).some((error) => error.includes('six separately numbered')));
+test('six assessments pass', () => assert.deepEqual(validateGhpAssessments(valid), []));
+test('CRLF passes', () => assert.deepEqual(validateGhpAssessments(valid.replaceAll('\n', '\r\n')), []));
+test('seventh assessment rejected', () => failsSequence(valid + '\n' + task(7)));
+test('multi-digit assessment rejected', () => failsSequence(valid + '\n' + task(12)));
+test('duplicate assessment rejected', () => failsSequence(valid + '\n' + task(6)));
+test('missing assessment rejected', () => failsSequence([1,2,3,4,6].map(task).join('\n')));
+test('malformed heading rejected', () => failsSequence(valid.replace('Assessment 6 —', 'Assessment 6 -')));
+test('missing evidence rejected even if following task has evidence', () => assert.ok(validateGhpAssessments(valid.replace('**Evidence:** E.', '')).some((error) => error.includes('assessment missing **Evidence:**'))));
+test('legacy project requirement rejected', () => assert.ok(validateGhpAssessments(valid + '\nComplete the capstone.').some((error) => error.includes('legacy project requirement'))));
