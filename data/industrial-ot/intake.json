@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "category": "IT",
+  "subCategory": "Industrial Automation and OT",
+  "status": "proposed",
+  "pathwayTarget": 12,
+  "pathways": [],
+  "courses": [
+    {
+      "courseId": "IA-101",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-102",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-103",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-104",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-105",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-106",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-107",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IA-108",
+      "discipline": "Automation",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-101",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-102",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-103",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-104",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-105",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-106",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-107",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-108",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-109",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "PLC-110",
+      "discipline": "PLC",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-101",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-102",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-103",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-104",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-105",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-106",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-107",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SCA-108",
+      "discipline": "HMI/SCADA",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-101",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-102",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-103",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-104",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-105",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-106",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-107",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-108",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-109",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "NET-110",
+      "discipline": "Industrial networks",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-101",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-102",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-103",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-104",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-105",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-106",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-107",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-108",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-109",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "OTC-110",
+      "discipline": "OT security",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-101",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-102",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-103",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-104",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-105",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-106",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-107",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "ROB-108",
+      "discipline": "Robotics",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-101",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-102",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-103",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-104",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-105",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-106",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-107",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-108",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-109",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "IOT-110",
+      "discipline": "IIoT",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-101",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-102",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-103",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-104",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-105",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-106",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-107",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-108",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-109",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "AIA-110",
+      "discipline": "Industrial AI",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-101",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-102",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-103",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-104",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-105",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-106",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-107",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "SAF-108",
+      "discipline": "Functional safety",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-101",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-102",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-103",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-104",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-105",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-106",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-107",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    },
+    {
+      "courseId": "MNT-108",
+      "discipline": "Maintenance",
+      "title": null,
+      "contentStatus": "not_started",
+      "price": null,
+      "accreditation": null,
+      "availability": "unverified"
+    }
+  ],
+  "vendorTracks": [
+    {
+      "vendor": "Siemens",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Rockwell Automation",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Schneider Electric",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "ABB",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Mitsubishi Electric",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Omron",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Beckhoff Automation",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "CODESYS",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "FANUC",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "KUKA",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Universal Robots",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Inductive Automation",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "AVEVA",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "IBM",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Microsoft",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Cisco",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Fortinet",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Honeywell",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Emerson",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Yokogawa",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "SAP",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    },
+    {
+      "vendor": "Red Hat",
+      "status": "proposed",
+      "authorization": "unverified",
+      "courseIds": []
+    }
+  ]
+}
