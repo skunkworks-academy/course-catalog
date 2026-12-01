@@ -1,0 +1,25 @@
+name: Nine-pillar evidence contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/validate-nine-pillar-evidence*.mjs'
+      - 'governance/nine-pillar-evidence.md'
+      - '.github/workflows/nine-pillar-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/validate-nine-pillar-evidence*.mjs'
+      - 'governance/nine-pillar-evidence.md'
+      - '.github/workflows/nine-pillar-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  evidence-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/validate-nine-pillar-evidence.test.mjs
