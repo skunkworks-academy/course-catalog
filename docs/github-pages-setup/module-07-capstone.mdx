@@ -63,7 +63,7 @@ Use the following six independent assessments in any order. Each has its own out
 
 ### Assessment 6 — Evidence quality
 
-**Outcome:** Produce a verifiable, privacy-preserving record. **Input:** A supplied synthetic build or test log containing a missing timestamp and a dummy confidential value. **Task:** Annotate the environment, source revision and time; redact the dummy value and label simulated evidence. **Evidence:** Redacted record and a short explanation of what it proves and does not prove. **Accept when:** The source, environment and result are traceable without exposing secrets or claiming simulated work was live.
+**Outcome:** Produce a verifiable, privacy-preserving record. **Input:** Create a local synthetic build or test log with at least three entries: a build-start entry with no timestamp, a test-result entry containing the literal placeholder `DEMO_SECRET_NOT_REAL`, and a timestamped build-result entry. Use fictional source and environment identifiers; do not use real credentials or customer logs. **Task:** Annotate the environment, source revision and time; redact the dummy value and label simulated evidence. **Evidence:** Redacted record and a short explanation of what it proves and does not prove. **Accept when:** The source, environment and result are traceable without exposing secrets or claiming simulated work was live.
 
 The six existing rubric weights are retained for continuity. Assess each item independently; historical evidence remains valid for review against the corresponding criterion. Do not automatically convert a prior submission or browser completion flag into an awarded grade.
 
