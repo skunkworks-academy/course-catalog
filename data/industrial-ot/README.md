@@ -1,0 +1,7 @@
+# Industrial Automation and OT draft intake
+
+Category: IT / Industrial Automation and OT. This internal source inventory reserves the 90 proposed course identifiers across ten disciplines and records 22 proposed vendor track names. The pathway target is 12, not a claim that 12 definitions exist. Exact prior course titles, pathway definitions and course-to-vendor mappings must be reconciled with the original proposal before populating them. Null titles, prices and accreditation fields and unverified availability are intentional. A reserved ID is not authored courseware, a public course, approved training, or a vendor relationship.
+
+The Node test suite checks this draft-only contract and rejects reserved IDs in the existing public course manifest. Do not copy the intake file into public assets or use it as a course manifest. Before individual course release, replace the draft-only guard through a separately reviewed change that requires nine-pillar evidence, verified commercial/credential claims, approved safe practice and competency assessments, canonical routes and the official https://brand.skunkworks.africa/ design system. Do not create public placeholders or advertise unverified availability. No vendor logos or marks are licensed by this inventory.
+
+Run `node --test scripts/validate-ot-intake.test.mjs` from the catalogue repository. This suite is also included in `npm run validate:content`.
