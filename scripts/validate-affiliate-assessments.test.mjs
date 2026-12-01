@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateAffiliateAssessments as validate} from './validate-affiliate-assessments.mjs';
+const weights = [20,20,25,20,15];
+const valid = weights.map((w,i)=>'### Assessment '+(i+1)+' — Example ('+w+'%)\n\n**Outcome:** A\n\n**Input:** B\n\n**Task:** C\n\n**Evidence:** D\n\n**Accept when:** E\n').join('\n');
+test('accepts five separately weighted tasks',()=>assert.deepEqual(validate(valid),[]));
+test('rejects extra numeric heading with punctuation',()=>assert.notEqual(validate(valid+'\n### Assessment 6: Extra').length,0));
+test('rejects missing task',()=>assert.notEqual(validate(valid.replace(/### Assessment 3[\s\S]*?(?=### Assessment 4)/,'' )).length,0));
+test('rejects mismatched weight',()=>assert.notEqual(validate(valid.replace('(25%)','(30%)')).length,0));
+test('rejects missing input even when another task supplies one',()=>assert.notEqual(validate(valid.replace('**Input:** B','')).length,0));
+test('rejects rubric text being counted as evidence',()=>assert.notEqual(validate(valid.replace(/(\*\*Evidence:\*\* D)(?![\s\S]*\*\*Evidence:\*\* D)/,'')+'\n## Assessment rubric\n**Evidence:** D\n').length,0));
+test('rejects legacy project language',()=>assert.notEqual(validate(valid+'\nComplete the capstone.').length,0));
