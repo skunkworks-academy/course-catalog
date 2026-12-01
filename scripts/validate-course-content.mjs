@@ -1,5 +1,6 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {validateGhpAssessments} from './validate-ghp-assessments.mjs';
 
 const root = process.cwd();
 const courses = [
@@ -49,14 +50,7 @@ for (const course of courses) {
     lessonFiles.push(assessmentLesson);
     if (existsSync(assessmentLesson)) {
       const assessment = readFileSync(assessmentLesson, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
-      const headings = [...assessment.matchAll(/^### Assessment ([1-6]) — /gm)].map((match) => Number(match[1]));
-      if (headings.join(',') !== '1,2,3,4,5,6') errors.push('GHP-DOM-101: six separately numbered competency assessments required');
-      if (/\bcapstone\b/i.test(assessment)) errors.push('GHP-DOM-101: legacy project requirement in assessment content');
-      for (const section of assessment.split(/^### Assessment [1-6] — /m).slice(1)) {
-        for (const marker of ['**Outcome:**', '**Input:**', '**Task:**', '**Evidence:**', '**Accept when:**']) {
-          if (!section.includes(marker)) errors.push('GHP-DOM-101: assessment missing ' + marker);
-        }
-      }
+      errors.push(...validateGhpAssessments(assessment));
       if (/\bcapstone\b/i.test(content)) errors.push('GHP-DOM-101: legacy project requirement in overview');
     }
     for (const lesson of lessonFiles) {
