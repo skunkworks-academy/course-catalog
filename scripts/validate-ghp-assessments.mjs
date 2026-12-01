@@ -1,6 +1,6 @@
 export function validateGhpAssessments(assessment) {
   const errors = [];
-  const headingPattern = /^### Assessment (\d+)(?=\s|$)[^\r\n]*/gm;
+  const headingPattern = /^### Assessment (\d+)[^\r\n]*/gm;
   const headings = [...assessment.matchAll(headingPattern)];
   if (headings.map((match) => match[1]).join(',') !== '1,2,3,4,5,6' ||
       headings.some((match) => !/^### Assessment \d+ — \S/.test(match[0]))) {
