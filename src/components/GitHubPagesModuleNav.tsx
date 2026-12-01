@@ -8,7 +8,8 @@ const MODULES = [
   {slug: 'https-security', title: 'HTTPS and security'},
   {slug: 'troubleshooting', title: 'Troubleshooting'},
   {slug: 'operations', title: 'Operational readiness'},
-  {slug: 'capstone', title: 'Capstone assessment'},
+  // Retain the legacy URL to preserve bookmarks and learner history.
+  {slug: 'capstone', title: 'Independent competency assessments'},
 ] as const;
 
 const root = '/courses/github-pages-setup';

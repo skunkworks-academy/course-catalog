@@ -39,11 +39,26 @@ for (const course of courses) {
   if (course.id === 'GHP-DOM-101') {
     const slugNames = [
       'deployment-model', 'actions-deployment', 'custom-domain-dns',
-      'https-security', 'troubleshooting', 'operations', 'capstone'
+      'https-security', 'troubleshooting', 'operations'
     ];
     const lessonFiles = slugNames.map((slug, index) =>
       join(root, 'docs', 'github-pages-setup', `module-${String(index + 1).padStart(2, '0')}-${slug}.mdx`)
     );
+    // Legacy route/file retained for compatibility, not a required project type.
+    const assessmentLesson = join(root, 'docs', 'github-pages-setup', 'module-07-capstone.mdx');
+    lessonFiles.push(assessmentLesson);
+    if (existsSync(assessmentLesson)) {
+      const assessment = readFileSync(assessmentLesson, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+      const headings = [...assessment.matchAll(/^### Assessment ([1-6]) — /gm)].map((match) => Number(match[1]));
+      if (headings.join(',') !== '1,2,3,4,5,6') errors.push('GHP-DOM-101: six separately numbered competency assessments required');
+      if (/\bcapstone\b/i.test(assessment)) errors.push('GHP-DOM-101: legacy project requirement in assessment content');
+      for (const section of assessment.split(/^### Assessment [1-6] — /m).slice(1)) {
+        for (const marker of ['**Outcome:**', '**Input:**', '**Task:**', '**Evidence:**', '**Accept when:**']) {
+          if (!section.includes(marker)) errors.push('GHP-DOM-101: assessment missing ' + marker);
+        }
+      }
+      if (/\bcapstone\b/i.test(content)) errors.push('GHP-DOM-101: legacy project requirement in overview');
+    }
     for (const lesson of lessonFiles) {
       if (!existsSync(lesson)) {
         errors.push(`GHP-DOM-101: missing required module: ${lesson}`);
