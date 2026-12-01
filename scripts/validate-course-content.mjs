@@ -1,5 +1,6 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {validateGhpAssessments} from './validate-ghp-assessments.mjs';
 
 const root = process.cwd();
 const courses = [
@@ -39,11 +40,19 @@ for (const course of courses) {
   if (course.id === 'GHP-DOM-101') {
     const slugNames = [
       'deployment-model', 'actions-deployment', 'custom-domain-dns',
-      'https-security', 'troubleshooting', 'operations', 'capstone'
+      'https-security', 'troubleshooting', 'operations'
     ];
     const lessonFiles = slugNames.map((slug, index) =>
       join(root, 'docs', 'github-pages-setup', `module-${String(index + 1).padStart(2, '0')}-${slug}.mdx`)
     );
+    // Legacy route/file retained for compatibility, not a required project type.
+    const assessmentLesson = join(root, 'docs', 'github-pages-setup', 'module-07-capstone.mdx');
+    lessonFiles.push(assessmentLesson);
+    if (existsSync(assessmentLesson)) {
+      const assessment = readFileSync(assessmentLesson, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+      errors.push(...validateGhpAssessments(assessment));
+      if (/\bcapstone\b/i.test(content)) errors.push('GHP-DOM-101: legacy project requirement in overview');
+    }
     for (const lesson of lessonFiles) {
       if (!existsSync(lesson)) {
         errors.push(`GHP-DOM-101: missing required module: ${lesson}`);

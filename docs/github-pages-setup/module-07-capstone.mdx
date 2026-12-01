@@ -1,9 +1,9 @@
 ---
 id: module-07-capstone
 slug: /github-pages-setup/module-07-capstone
-title: "Module 7 — Capstone: production-ready branded website"
-sidebar_label: "07. Capstone: production-ready branded website"
-description: "GHP-DOM-101 Module 7 — Capstone: production-ready branded website: objectives, guided examples, applied practice, and validation evidence."
+title: "Module 7 — Independent deployment competency assessments"
+sidebar_label: "07. Independent deployment competency assessments"
+description: "GHP-DOM-101 Module 7 — Independent deployment competency assessments: objectives, guided examples, applied practice, and validation evidence."
 keywords: [GitHub Pages, Skunkworks Academy, GitHub Actions, DNS, deployment, practical lab]
 ---
 
@@ -12,12 +12,12 @@ import GitHubPagesModuleNav from '@site/src/components/GitHubPagesModuleNav';
 import KnowledgeCheck from '@site/src/components/KnowledgeCheck';
 import EvidenceRecord from '@site/src/components/EvidenceRecord';
 
-# Module 7 — Capstone: production-ready branded website
+# Module 7 — Independent deployment competency assessments
 
 **Course:** GHP-DOM-101 · **Estimated study time:** 60–90 minutes · **Module 7 of 7**
 
 <figure className="ghp-figure">
-  <img src="/img/ghp-dom-101/module-07.svg" alt="Capstone: production-ready branded website: a five-step labeled conceptual process diagram, with a visible illustration disclaimer." loading="lazy" />
+  <img src="/img/ghp-dom-101/module-07.svg" alt="Independent deployment competency assessments: five labelled evidence categories, with a visible illustration disclaimer." loading="lazy" />
   <figcaption>Skunkworks Academy visual learning aid. Conceptual diagram — not a screenshot of a live system. Confirm actual interface labels against current vendor documentation.</figcaption>
 </figure>
 
@@ -27,34 +27,45 @@ import EvidenceRecord from '@site/src/components/EvidenceRecord';
 
 By the end of this module, the learner should be able to:
 
-- Deliver a branded multi-page Docusaurus website through a controlled release.
-- Verify TLS, DNS, route behavior, source provenance and security controls.
-- Submit an evidence-of-capability pack against the weighted rubric.
+- Evaluate reproducible static-site configuration and source provenance.
+- Validate a deployment pipeline, DNS/TLS plan and route behaviour using independent fixtures.
+- Diagnose a release failure, verify governance controls and document traceable assessment evidence.
 
 <div className="ghp-lesson-summary">
-  <strong>Practical deliverable:</strong> Build the capstone website with three content routes, a custom-domain plan, a reproducible workflow, a route/asset verification script and a structured root-cause report for one injected failure. Submit redacted screenshots, logs, deployment commit and runbook.
+  <strong>Practical deliverable:</strong> Complete six separately assessable tasks below using supplied or disposable fixtures. You may reuse evidence from earlier modules; no shared website or end-to-end release project is required.
 </div>
 
 <EnrollmentGate courseId="GHP-DOM-101" courseTitle="GitHub Pages Setup">
 
 ## Guided lesson
 
-### Scenario
+Use the following six independent assessments in any order. Each has its own outcome, input, evidence and acceptance criterion. A failed task can be reassessed alone; no task depends on completing another. Use a disposable repository, local fixtures or a labelled simulation. Never change a customer domain, production repository or live DNS for assessment.
 
-A business needs a Docusaurus-based brand-guidelines site deployed from GitHub, available at a custom subdomain, with a controlled release workflow and evidence that the site can be operated safely.
+### Assessment 1 — Static build and source provenance
 
-### Deliverables
+**Outcome:** Evaluate reproducible build configuration. **Input:** A small sample Docusaurus project or local fixture with three sample content routes and an incorrect base URL. **Task:** Correct the base URL and build configuration; record runtime, source revision, build command and asset-path checks. **Evidence:** Configuration diff, build output and route/asset checks. **Accept when:** A clean build produces the expected static files and routes under the intended base path, with no confidential content.
 
-1. Repository with branch protection recommendations.
-2. Docusaurus configuration for the deployment URL.
-3. Build-and-deploy GitHub Actions workflow.
-4. Public landing page and at least three content routes.
-5. Custom 404 or route-recovery method.
-6. DNS and domain-verification change plan.
-7. HTTPS validation record.
-8. Deployment test script and results.
-9. Root-cause analysis for one injected failure.
-10. Operations runbook and rollback procedure.
+### Assessment 2 — Deployment workflow
+
+**Outcome:** Validate least-privilege deployment automation. **Input:** A sample Pages workflow with excessive permissions or an incorrect artefact path. **Task:** Correct its build and deployment jobs, permissions and artefact references. Use a disposable repository or a local workflow review with explicitly labelled simulated results. **Evidence:** Corrected workflow, permission rationale and validation record. **Accept when:** The workflow has reproducible build inputs, appropriate job permissions and matching upload/deploy references; no real production release is necessary.
+
+### Assessment 3 — DNS and HTTPS
+
+**Outcome:** Assess DNS/TLS and custom-domain ownership. **Input:** A fictional zone with a misdirected CNAME and an unverified domain. **Task:** Produce a corrected record plan, verification steps, HTTPS checks and retirement/rollback steps. **Evidence:** Annotated DNS plan and expected versus observed (or simulated) verification results. **Accept when:** The target is appropriate for GitHub Pages, ownership verification and HTTPS enforcement are addressed, and the plan removes dangling DNS on retirement.
+
+### Assessment 4 — Route validation and failure diagnosis
+
+**Outcome:** Test behaviour and isolate a fault. **Input:** An independent static-site fixture with a broken asset or incorrect deep link. **Task:** Write or run route/asset checks including a missing-route case; reproduce, diagnose and retest the fault. **Evidence:** Test script or commands, initial failure, correction and retest. **Accept when:** Expected routes and assets pass, the missing route behaves as specified and the diagnosis is supported by evidence.
+
+### Assessment 5 — Security and operational governance
+
+**Outcome:** Evaluate release controls and recovery. **Input:** A fictional release checklist with missing review, secret handling and rollback controls. **Task:** Identify deficiencies, propose least-privilege review and credential controls, and write a short rollback and retirement runbook. **Evidence:** Corrected checklist and recovery rehearsal or tabletop record. **Accept when:** The plan blocks unsafe release, assigns ownership and addresses recovery and domain retirement.
+
+### Assessment 6 — Evidence quality
+
+**Outcome:** Produce a verifiable, privacy-preserving record. **Input:** Create a local synthetic build or test log with at least three entries: a build-start entry with no timestamp, a test-result entry containing the literal placeholder `DEMO_SECRET_NOT_REAL`, and a timestamped build-result entry. Use fictional source and environment identifiers; do not use real credentials or customer logs. **Task:** Annotate the environment, source revision and time; redact the dummy value and label simulated evidence. **Evidence:** Redacted record and a short explanation of what it proves and does not prove. **Accept when:** The source, environment and result are traceable without exposing secrets or claiming simulated work was live.
+
+The six existing rubric weights are retained for continuity. Assess each item independently; historical evidence remains valid for review against the corresponding criterion. Do not automatically convert a prior submission or browser completion flag into an awarded grade.
 
 ### Assessment rubric
 
@@ -127,11 +138,11 @@ A business needs a Docusaurus-based brand-guidelines site deployed from GitHub, 
 
 ## Applied exercise and assessment evidence
 
-**Task.** Build the capstone website with three content routes, a custom-domain plan, a reproducible workflow, a route/asset verification script and a structured root-cause report for one injected failure. Submit redacted screenshots, logs, deployment commit and runbook.
+**Task.** Submit each assessment independently with its own evidence and acceptance results. Existing evidence from earlier modules may be reused if it meets that assessment's criteria.
 
 **What to submit.** An evidence pack containing the configuration or plan, a short annotated diagram, command or workflow outputs where applicable, sanitized screenshots or illustrative figures explicitly labeled as simulations, and a one-paragraph reflection on failures or operational risks.
 
-**Acceptance criteria.** All deliverables are traceable; the assessor can verify the published route, independently run checks and score each of the six rubric criteria.
+**Acceptance criteria.** Each submitted task is traceable and independently reproducible or explicitly simulated. Assessors record competency and feedback per criterion and permit targeted reassessment.
 
 **Assessor checkpoints.** Confirm technical correctness; verify that screenshots and logs identify the environment and date; ensure commands are reproducible; and confirm no credentials, personal data, private courseware or customer secrets are included.
 
