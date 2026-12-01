@@ -13,3 +13,5 @@ test('missing assessment rejected', () => failsSequence([1,2,3,4,6].map(task).jo
 test('malformed heading rejected', () => failsSequence(valid.replace('Assessment 6 —', 'Assessment 6 -')));
 test('missing evidence rejected even if following task has evidence', () => assert.ok(validateGhpAssessments(valid.replace('**Evidence:** E.', '')).some((error) => error.includes('assessment missing **Evidence:**'))));
 test('legacy project requirement rejected', () => assert.ok(validateGhpAssessments(valid + '\nComplete the capstone.').some((error) => error.includes('legacy project requirement'))));
+test('punctuation after extra assessment number rejected', () => failsSequence(valid + '\n### Assessment 7: Extra task'));
+test('punctuation after existing assessment number rejected', () => failsSequence(valid.replace('Assessment 6 —', 'Assessment 6:')));
