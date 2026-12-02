@@ -2,6 +2,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {validateAffiliateAssessments} from './validate-affiliate-assessments.mjs';
 import {validateShopifyPermissions} from './validate-shopify-permissions.mjs';
+import {validateShopifyOperations} from './validate-shopify-operations.mjs';
 import {validateGhpAssessments} from './validate-ghp-assessments.mjs';
 
 const root = process.cwd();
@@ -41,6 +42,7 @@ for (const course of courses) {
   let content = readFileSync(path, 'utf8');
   if (['AFF-FND-101', 'AFF-TLF-201', 'AFF-OPS-301'].includes(course.id)) errors.push(...validateAffiliateAssessments(content, course.id));
   if (course.id === 'SHP-UPA-101') errors.push(...validateShopifyPermissions(content));
+  if (course.id === 'SHP-OPS-201') errors.push(...validateShopifyOperations(content));
   if (course.id === 'GHP-DOM-101') {
     const slugNames = [
       'deployment-model', 'actions-deployment', 'custom-domain-dns',
