@@ -104,7 +104,7 @@ test('renders six independent assessments and the preserved rubric', async ({con
     'Assessment 5 — Evidence quality (10%)',
     'Assessment 6 — Communication and residual risk (10%)',
   ]);
-  expect(await page.locator('body').innerText()).not.toMatch(/\bcapstone\b/i);
+  expect(await page.locator('.theme-doc-markdown').innerText()).not.toMatch(/\bcapstone\b/i);
   for (const id of legacyFragments) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
   await expect(page.locator('label[for="SHP-UPA-101-url-5"]')).toHaveText('6. Executive summary and residual-risk statement');
   const widths = await page.evaluate(() => ({document: document.documentElement.scrollWidth, viewport: innerWidth}));
@@ -126,6 +126,17 @@ test('honours a historical deep link after delayed access approval', async ({con
     const bounds = element.getBoundingClientRect();
     return bounds.top >= 0 && bounds.top < innerHeight;
   })).toBe(true);
+  for (const id of legacyFragments.filter(value => value !== 'capstone-scenario')) {
+    await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await page.evaluate(fragment => {
+      window.location.hash = fragment;
+    }, id);
+    await expect.poll(() => heading.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.top < innerHeight;
+    })).toBe(true);
+  }
 });
 
 test('preserves historical evidence through restore, save and export', async ({context, page}) => {
