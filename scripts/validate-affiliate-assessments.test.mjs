@@ -34,3 +34,25 @@ test('historical evidence task keys and course ID remain intact', () => {
   assert.ok(ops.includes('<EvidenceRecord courseId="AFF-OPS-301" courseTitle="Affiliate Campaign Operations, Measurement and Compliance" tasks={[' + "'Campaign and approval register', 'Attribution and link register', 'Claims and privacy review', 'Dashboard definition with actions', 'Incident or change-control record'" + ']} />'));
 });
 test('unsupported course identifiers fail closed', () => assert.notEqual(validate(ops, 'UNKNOWN').length, 0));
+
+const foundations = readFileSync(new URL('../docs/affiliate-marketing-foundations.mdx', import.meta.url), 'utf8');
+const foundationAnchor = '<span id="capstone--responsible-affiliate-launch-pack" />';
+test('foundations independently maps five tasks to original rubric weights', () => {
+  assert.deepEqual(validate(foundations, 'AFF-FND-101'), []);
+  assert.notEqual(validate(foundations.replace('(25%)', '(20%)'), 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations.replace(/^\*\*Outcome:\*\* .*$/m, ''), 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations.replace(/^\*\*Evidence:\*\* .*$/m, ''), 'AFF-FND-101').length, 0);
+});
+test('foundations preserves the historical anchor and evidence keys with a display alias', () => {
+  assert.notEqual(validate(foundations.replace(foundationAnchor, ''), 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations + '\n' + foundationAnchor, 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations.replace('Capstone reflection and source register', 'New storage key'), 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations.replace('Evidence-quality reflection and source register', 'Capstone'), 'AFF-FND-101').length, 0);
+  assert.notEqual(validate(foundations + '\nComplete the capstone.', 'AFF-FND-101').length, 0);
+});
+test('evidence display alias does not replace persisted task identifier', () => {
+  const component = readFileSync(new URL('../src/components/EvidenceRecord.tsx', import.meta.url), 'utf8');
+  assert.ok(component.includes('tasks.map((task) => ({task,'));
+  assert.ok(component.includes('Object.prototype.hasOwnProperty.call(taskLabels, entry.task) ? taskLabels[entry.task] : entry.task'));
+  assert.ok(component.includes('entries,\n      declaration:'));
+});

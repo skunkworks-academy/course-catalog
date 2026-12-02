@@ -4,6 +4,8 @@ interface EvidenceRecordProps {
   courseId: string;
   courseTitle: string;
   tasks: string[];
+  // Display aliases do not change stored/exported task identifiers.
+  taskLabels?: Readonly<Record<string, string>>;
 }
 
 interface EvidenceEntry {
@@ -13,7 +15,7 @@ interface EvidenceEntry {
   completed: boolean;
 }
 
-export default function EvidenceRecord({courseId, courseTitle, tasks}: EvidenceRecordProps) {
+export default function EvidenceRecord({courseId, courseTitle, tasks, taskLabels}: EvidenceRecordProps) {
   const storageKey = `skw-ecr-${courseId}`;
   const emptyEntries = useMemo<EvidenceEntry[]>(
     () => tasks.map((task) => ({task, evidenceUrl: '', notes: '', completed: false})),
@@ -92,7 +94,7 @@ export default function EvidenceRecord({courseId, courseTitle, tasks}: EvidenceR
 
       {entries.map((entry, index) => (
         <div className="evidenceTask" key={entry.task}>
-          <label htmlFor={`${courseId}-url-${index}`}>{index + 1}. {entry.task}</label>
+          <label htmlFor={`${courseId}-url-${index}`}>{index + 1}. {taskLabels && Object.prototype.hasOwnProperty.call(taskLabels, entry.task) ? taskLabels[entry.task] : entry.task}</label>
           <input
             id={`${courseId}-url-${index}`}
             type="url"
