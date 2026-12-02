@@ -62,8 +62,12 @@ export default function EvidenceRecord({courseId, courseTitle, tasks, taskLabels
   }
 
   function saveRecord() {
-    window.localStorage.setItem(storageKey, JSON.stringify(createRecord()));
-    setStatus(`Saved locally at ${new Date().toLocaleTimeString()}.`);
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(createRecord()));
+      setStatus(`Saved locally at ${new Date().toLocaleTimeString()}.`);
+    } catch {
+      setStatus('This browser could not save your record. Your entries are still on this page; export the record to keep your work.');
+    }
   }
 
   function exportRecord() {
