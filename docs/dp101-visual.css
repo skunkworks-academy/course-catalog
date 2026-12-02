@@ -1,0 +1,11 @@
+.dp-hero { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 2rem; padding: 2rem; margin: 1.5rem 0 2rem; border-radius: 8px; color: #fff; background: #03033a; font-family: Inter, 'Segoe UI', sans-serif; }
+.dp-hero h2 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .5rem 0 1rem; }
+.dp-hero img { width: 100%; max-width: 320px; justify-self: center; border-radius: 8px; }
+.dp-kicker { color: #bcd8ff; font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+.dp-button { display: inline-block; padding: .75rem 1rem; border-radius: 8px; color: #03033a; background: #fff; font-weight: 700; }
+.dp-button:hover { color: #03033a; background: #e5e5e5; }
+.dp-facts, .dp-workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; padding: 0; }
+.dp-facts div, .dp-workflow li { padding: 1rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 8px; list-style: none; }
+.dp-facts strong, .dp-workflow strong, .dp-facts span, .dp-workflow span { display: block; }
+.dp-facts strong, .dp-workflow strong { margin-bottom: .4rem; }
+@media (max-width: 700px) { .dp-hero { grid-template-columns: 1fr; } .dp-hero img { max-width: 220px; } .dp-facts, .dp-workflow { grid-template-columns: repeat(2, 1fr); } }
