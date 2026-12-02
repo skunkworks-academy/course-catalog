@@ -14,3 +14,9 @@ test('visible project requirements and route drift are rejected',()=>{
   assert.notEqual(validate(course+'\nComplete the capstone.').length,0);
   assert.notEqual(validate(course.replace('slug: /shopify-user-permissions','slug: /other')).length,0);
 });
+test('CRLF course is accepted without weakening historical evidence or legacy checks',()=>{
+  const crlf=course.replace(/\r?\n/g,'\r\n');
+  assert.deepEqual(validate(crlf),[]);
+  assert.ok(validate(crlf.replace('Capstone executive summary and residual-risk statement','New summary key')).includes('SHP-UPA-101: historical evidence keys and display alias required'));
+  assert.ok(validate(crlf+'\r\nComplete the capstone.').includes('SHP-UPA-101: visible legacy project requirement'));
+});
