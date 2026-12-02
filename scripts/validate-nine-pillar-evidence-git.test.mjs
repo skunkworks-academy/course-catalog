@@ -1,17 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {tmpdir, devNull} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createGitEvidenceReader} from './validate-nine-pillar-evidence-git.mjs';
 
-function fixture(t) {
+function fixture(t, inheritedEnvironment = process.env) {
   const repositoryPath = mkdtempSync(join(tmpdir(), 'academy-evidence-'));
   t.after(() => rmSync(repositoryPath, {recursive:true, force:true}));
-  const git = (...args) => execFileSync('git', args, {cwd:repositoryPath, stdio:['ignore','pipe','pipe']}).toString().trim();
-  git('init', '-q'); git('config', 'user.name', 'Synthetic'); git('config', 'user.email', 'synthetic@example.invalid');
+  const env = Object.fromEntries(Object.entries(inheritedEnvironment).filter(([name]) => !/^GIT_/i.test(name)));
+  Object.assign(env, {GIT_CONFIG_NOSYSTEM:'1', GIT_CONFIG_GLOBAL:devNull, GIT_ATTR_NOSYSTEM:'1'});
+  const git = (...args) => execFileSync('git', args, {cwd:repositoryPath, env, stdio:['ignore','pipe','pipe']}).toString().trim();
+  git('init', '-q', '--template='); git('config', 'user.name', 'Synthetic'); git('config', 'user.email', 'synthetic@example.invalid');
+  git('config', 'core.autocrlf', 'false'); git('config', 'core.attributesFile', devNull);
   mkdirSync(join(repositoryPath, 'evidence', 'folder'), {recursive:true});
   writeFileSync(join(repositoryPath,'evidence','a.md'), 'original\r\n');
   writeFileSync(join(repositoryPath,'evidence','folder','file.md'), 'nested');
@@ -66,4 +69,20 @@ test('snapshots query and configured identity across asynchronous classification
   const read=f.reader(async()=>{input.path='evidence/link.md'; f.expected.courseId='SYN-999'; return true});
   const result=await read(input);
   assert.equal(result.courseId,'SYN-101'); assert.equal(result.path,'evidence/a.md');
+});
+
+test('fixture ignores inherited repository and configuration overrides',async t=>{
+  const unrelated=fixture(t);
+  const config=join(unrelated.repositoryPath,'.git','hostile-config');
+  writeFileSync(config,'[core]\n\tautocrlf = input\n');
+  const f=fixture(t,{...process.env,
+    GIT_DIR:join(unrelated.repositoryPath,'.git'), GIT_WORK_TREE:unrelated.repositoryPath,
+    GIT_INDEX_FILE:join(unrelated.repositoryPath,'.git','index'),
+    GIT_CONFIG_GLOBAL:config, GIT_CONFIG_SYSTEM:config,
+    GIT_CONFIG_COUNT:'1', GIT_CONFIG_KEY_0:'core.autocrlf', GIT_CONFIG_VALUE_0:'input'});
+  assert.notEqual(f.repositoryPath,unrelated.repositoryPath);
+  assert.equal(f.git('rev-parse','--show-toplevel'),f.repositoryPath);
+  assert.equal(unrelated.git('rev-parse','HEAD'),unrelated.newer);
+  assert.equal(unrelated.git('status','--porcelain'),'');
+  assert.equal((await f.reader()(f.query)).sha256,createHash('sha256').update('original\r\n').digest('hex'));
 });
