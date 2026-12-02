@@ -1,4 +1,5 @@
 export function validateShopifyPermissions(content) {
+  content=content.replace(/\r\n/g,'\n');
   const errors=[];
   const anchors=['module-7--capstone-secure-the-store-operating-model','capstone-scenario','deliverables'];
   for (const id of anchors) {
