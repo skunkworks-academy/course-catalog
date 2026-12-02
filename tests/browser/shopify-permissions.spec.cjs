@@ -128,7 +128,7 @@ test('honours a historical deep link after delayed access approval', async ({con
   })).toBe(true);
   for (const id of legacyFragments.filter(value => value !== 'capstone-scenario')) {
     await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect.poll(() => heading.evaluate(element => element.getBoundingClientRect().top >= innerHeight)).toBe(true);
     await page.evaluate(fragment => {
       window.location.hash = fragment;
     }, id);
