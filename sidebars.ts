@@ -2,6 +2,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   courseSidebar: [
+    'dp101-ai-foundations',
     {
       type: 'category',
       label: 'Academic teaching and editorial practice',

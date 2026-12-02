@@ -113,6 +113,19 @@ const deliveryStyles = [
 
 const publishedCourses: CatalogCourse[] = [
   {
+    courseId: 'DP101',
+    title: "AI Foundations: Understand and Use Artificial Intelligence",
+    deliveryMode: 'Self-Paced',
+    category: 'Artificial intelligence',
+    level: 'Beginner',
+    estimatedEffort: '1–2 hours of reading and practice',
+    description: 'Choose AI tasks, write prompts and verify model outputs using a fictional community workshop.',
+    route: '/courses/dp101-ai-foundations',
+    registrationPath: '/course-registration/?course=DP101',
+    contentStatus: 'Public pilot',
+    source: 'published',
+  },
+  {
     courseId: 'EDU-SWE-201',
     title: "Software Engineering Lecturer Practice",
     deliveryMode: 'Self-Paced',

@@ -372,6 +372,19 @@
           "title": "Python teaching capstone"
         }
       ]
+    },
+    {
+      "courseId": "DP101",
+      "title": "AI Foundations: Understand and Use Artificial Intelligence",
+      "path": "/courses/dp101-ai-foundations",
+      "category": "Artificial intelligence",
+      "durationHours": "1-2",
+      "level": "Beginner",
+      "evidenceOfCapability": false,
+      "contentAccess": "public",
+      "releaseState": "pilot",
+      "assessmentStatus": "facilitated-enquiry-only",
+      "registrationPath": "/course-registration/?course=DP101"
     }
   ]
 }
