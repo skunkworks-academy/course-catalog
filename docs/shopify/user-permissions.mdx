@@ -18,7 +18,7 @@ import KnowledgeCheck from '@site/src/components/KnowledgeCheck';
 **Course ID:** SHP-UPA-101  
 **Estimated effort:** 4–6 hours  
 **Level:** Beginner to intermediate  
-**Assessment model:** Formative checks, three practical labs, capstone access review and evidence of capability record
+**Assessment model:** Formative checks, three practical labs, six independent competency assessments and evidence of capability record
 
 ## Capability outcome
 
@@ -262,23 +262,85 @@ A minimum access-review record should contain:
 - completion evidence;
 - exceptions and expiry dates.
 
-## Module 7 — Capstone: Secure the store operating model
+<span id="module-7--capstone-secure-the-store-operating-model" />
+<span id="capstone-scenario" />
+<span id="deliverables" />
 
-### Capstone scenario
+## Module 7 — Independent competency assessments
 
-You are the access administrator for a retailer operating one production store, one development store and two POS locations. The business uses internal staff, a finance contractor and an external theme agency.
+Complete these six tasks in any order. Each task has its own scenario and evidence; the corresponding rubric criterion is scored independently. Revise only unmet criteria. Use the supplied fictional inputs and offline worksheets or an approved training store; never change a production store, request real customer information, install paid apps or incur charges. A simulated permission configuration and assessor-checked test trace are acceptable alternatives to a training store. Identify simulated results as such; do not claim they are live Shopify results. Preserve previously recorded evidence and results.
 
-### Deliverables
+### Assessment 1 — Least-privilege design (25%)
 
-1. Current-state risk summary.
-2. Role-to-task matrix for at least six job functions.
-3. Target role design with permission classification.
-4. Joiner, mover and leaver workflow.
-5. Collaborator access standard.
-6. Positive and negative role test results.
-7. Quarterly access-review register.
-8. Remediation plan for excessive access.
-9. Executive summary explaining residual risk and next review date.
+**Outcome:** Map business duties to store-scoped permissions (Modules 1–3).
+
+**Input:** A fictional retailer has a merchandiser who edits products in Store A, a fulfilment operator who processes Store B orders, and a theme developer who edits draft themes only.
+
+**Task:** For each role, document allowed tasks, required resources and actions, store scope, approval owner, review date and excluded privileged permissions. Explain one risk of cumulative role assignments.
+
+**Evidence:** A standalone role-to-task matrix.
+
+**Accept when:** Each required action has a business justification, no role has unnecessary cross-store or administrative access, and cumulative access is explicitly assessed.
+
+### Assessment 2 — Sensitive-access control (20%)
+
+**Outcome:** Separate, approve and monitor high-impact permissions (Modules 3 and 5).
+
+**Input:** A contractor requests billing changes, user administration and production theme publication for a two-week theme engagement.
+
+**Task:** Reject or escalate each unrelated capability, propose draft-only access for the justified work and define independent approval, expiry and monitoring for any exceptional access.
+
+**Evidence:** A sensitive-permission decision register, recorded separately from Assessment 1.
+
+**Accept when:** All three high-impact requests are addressed, no unsupported privileged access is granted, and exceptions have an independent approver, review owner and expiry.
+
+### Assessment 3 — Practical role verification (20%)
+
+**Outcome:** Configure and verify a task-aligned role with positive and negative cases (Modules 2–3).
+
+**Input:** A fictional training identity must edit training products and create draft collections; billing, users, production themes and other stores must remain inaccessible.
+
+**Task:** Configure an approved training role or construct a labelled simulation of the role and permission dependencies. Record two allowed and four denied cases with expected and observed or simulated results; record remediation and retest for any mismatch.
+
+**Evidence:** A redacted role definition with dependencies and a separate test trace.
+
+**Accept when:** Both allowed cases and all four denied cases are evidenced, dependency effects are considered, mismatches are resolved or escalated, and the environment and test limitations are explicit.
+
+### Assessment 4 — Lifecycle governance (15%)
+
+**Outcome:** Apply joiner, mover, leaver and collaborator controls (Module 4).
+
+**Input:** Four fictional events occur: a new merchandiser starts Monday, a support agent transfers to fulfilment, a finance reviewer leaves today, and an agency engagement expires Friday.
+
+**Task:** Specify access decisions, approval owners, effective dates, obsolete-access removal and closure evidence for all four events.
+
+**Evidence:** A standalone lifecycle and collaborator workflow.
+
+**Accept when:** Each event has a time-bound action and accountable owner, obsolete access is removed before new elevated access is added, and closure can be verified.
+
+### Assessment 5 — Evidence quality (10%)
+
+**Outcome:** Produce traceable, redacted access-review evidence (Modules 5–6).
+
+**Input:** A fictional review record has an undated permission snapshot, a dummy customer identifier, an undocumented privileged exception and a remediation action without an owner.
+
+**Task:** Correct the record, redact the dummy identifier, label unknown information as unverified, and add source, review date, exception expiry and remediation ownership without inventing missing approvals.
+
+**Evidence:** A corrected review and remediation register.
+
+**Accept when:** All four defects are addressed, unresolved approval is escalated rather than invented, and the record is dated, traceable and free of customer identifiers.
+
+### Assessment 6 — Communication and residual risk (10%)
+
+**Outcome:** Explain access decisions, residual risk and next review to an accountable owner (Module 6).
+
+**Input:** A fictional store has two overdue collaborator reviews, one unconfirmed privileged account and a completed training-role test. The owner must decide whether to approve a new access baseline.
+
+**Task:** Write a short decision brief distinguishing confirmed findings from unknowns, prioritise remediation, assign owners and propose a review date and conditional approval decision.
+
+**Evidence:** A standalone executive summary and residual-risk statement, using the existing historical evidence entry.
+
+**Accept when:** The brief does not confuse training results with production assurance, all outstanding risks have actions and owners, and approval is withheld or explicitly conditional until required verification.
 
 ### Assessment rubric
 
@@ -338,6 +400,7 @@ You are the access administrator for a retailer operating one production store, 
     'Completed access review and remediation register',
     'Capstone executive summary and residual-risk statement'
   ]}
+  taskLabels={{'Capstone executive summary and residual-risk statement': 'Executive summary and residual-risk statement'}}
 />
 
 ## Official reference set
