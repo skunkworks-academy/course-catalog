@@ -38,7 +38,7 @@ for (const course of courses) {
   const path = join(root, course.file);
   if (!existsSync(path)) continue;
   let content = readFileSync(path, 'utf8');
-  if (course.id === 'AFF-TLF-201') errors.push(...validateAffiliateAssessments(content));
+  if (['AFF-TLF-201', 'AFF-OPS-301'].includes(course.id)) errors.push(...validateAffiliateAssessments(content, course.id));
   if (course.id === 'GHP-DOM-101') {
     const slugNames = [
       'deployment-model', 'actions-deployment', 'custom-domain-dns',
