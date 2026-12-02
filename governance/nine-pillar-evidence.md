@@ -27,3 +27,23 @@ verified release evidence and protected publication orchestration, and test
 negative cases against an isolated deployment target. Preserve historical
 evidence and routes. Follow the official design system at
 https://brand.skunkworks.africa/ for any later user-facing implementation.
+
+## Independent authority contract (not yet connected to production)
+
+`verifyReleaseEvidence(record, expected, authority)` first applies structural checks,
+then requires server-owned `readApproval` and `readEvidence` readers. The approval
+reader must derive current reviewer authority and decision from an independent,
+protected approval store for the exact course, source revision and pillar. It
+returns the reviewer identity, decision, reviewerAuthorized boolean and approved
+path/SHA-256 pairs. The evidence reader must resolve each exact path from the
+immutable Git revision (no symbolic links), verify its contents and release-safe
+classification, and return courseId, revision, path, kind, releaseSafe and sha256.
+Neither reader nor any approval or classification may be sourced from the
+untrusted candidate record. The contract denies missing, stale, conflicting or
+unavailable authority and checks every pillar. All fixtures are synthetic.
+
+This increment does not install a trusted approval store, implement Git retrieval,
+verify real reviewer identities, approve any course, or wire the production release
+workflow. Production release orchestration must still bind trusted readers, check
+revocation/freshness and prevent a time-of-check/time-of-use release race; the
+existing structural workflow and public course availability remain unchanged.
