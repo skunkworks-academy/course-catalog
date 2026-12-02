@@ -75,6 +75,26 @@ export default function EnrollmentGate({courseId, courseTitle, children}: Enroll
     return () => controller.abort();
   }, [courseId, fields.accessApi]);
 
+  useEffect(() => {
+    if (state !== 'allowed') return;
+    const hash = window.location.hash;
+    if (!hash) return;
+    let targetId: string;
+    try {
+      targetId = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    // The browser cannot follow a fragment while the access gate omits its
+    // target. Restore that navigation once the authorised content is mounted.
+    const frame = window.requestAnimationFrame(() => {
+      if (window.location.hash === hash) {
+        document.getElementById(targetId)?.scrollIntoView({block: 'start', behavior: 'instant'});
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [state, courseId]);
+
   if (state === 'allowed') return <>{children}</>;
 
   return (
