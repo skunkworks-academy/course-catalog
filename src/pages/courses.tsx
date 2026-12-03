@@ -23,7 +23,8 @@ type CatalogCourse = {
   route: string;
   contentStatus?: string;
   registrationPath?: string;
-  source?: 'published' | 'generated';
+  source?: 'published' | 'generated' | 'standalone';
+  releaseState?: 'preview';
 };
 
 type GeneratedPluginData = {
@@ -112,6 +113,19 @@ const deliveryStyles = [
 ];
 
 const publishedCourses: CatalogCourse[] = [
+  {
+    courseId: 'WEB-INF-101',
+    title: 'Website Infrastructure Essentials: DNS, Hosting and HTTP',
+    deliveryMode: 'Self-Paced',
+    category: 'Web Deployment',
+    level: 'Beginner',
+    estimatedEffort: 'Estimated 60–90 minutes',
+    description: 'Trace a web request, inspect HTTP response headers, resolve DNS and explain what the evidence does and does not establish about hosting.',
+    route: '/courses/website-hosting-investigation/',
+    contentStatus: 'Progress stays in this browser session. Learners are not authenticated; evidence is not independently verified or synced to the learner portal.',
+    source: 'standalone',
+    releaseState: 'preview',
+  },
   {
     courseId: 'DP101',
     title: "AI Foundations: Understand and Use Artificial Intelligence",
@@ -732,10 +746,12 @@ export default function CoursesLandingPage(): React.JSX.Element {
 
                     <div className={styles.offeringGrid}>
                       {courses.map((course) => (
-                        <article className={styles.offeringCard} key={course.courseId}>
+                        <article className={styles.offeringCard} key={course.courseId} data-course-id={course.courseId}>
                           <div className={styles.offeringTopline}>
                             <span className={styles.courseCode}>{course.courseId}</span>
-                            {course.source === 'published' && <span className={styles.featuredBadge}>Published</span>}
+                            {course.releaseState === 'preview' ? (
+                              <span className={styles.featuredBadge}>Public preview</span>
+                            ) : course.source === 'published' && <span className={styles.featuredBadge}>Published</span>}
                           </div>
                           <h4>{course.title}</h4>
                           <div className={styles.metaRow}>
@@ -744,14 +760,23 @@ export default function CoursesLandingPage(): React.JSX.Element {
                             <span>{course.estimatedEffort}</span>
                           </div>
                           <p>{course.description}</p>
+                          {course.releaseState === 'preview' && (
+                            <p><strong>Preview limitations:</strong> {course.contentStatus}</p>
+                          )}
                           <div className={styles.offeringFooter}>
-                            <Link className={styles.cardLink} to={course.route}>Open course</Link>
-                            <a
-                              className={styles.enrolLink}
-                              href={course.registrationPath || `https://portal.skunkworksacademy.com/checkout/?courseId=${encodeURIComponent(course.courseId)}`}
-                            >
-                              {course.registrationPath ? 'Enquire about facilitation' : 'Register / enrol'}
-                            </a>
+                            {course.source === 'standalone' ? (
+                              <a className={styles.cardLink} href={`https://www.skunkworksacademy.com${course.route}`}>
+                                {course.releaseState === 'preview' ? 'Open preview' : 'Open course'}
+                              </a>
+                            ) : <Link className={styles.cardLink} to={course.route}>Open course</Link>}
+                            {course.releaseState !== 'preview' && (
+                              <a
+                                className={styles.enrolLink}
+                                href={course.registrationPath || `https://portal.skunkworksacademy.com/checkout/?courseId=${encodeURIComponent(course.courseId)}`}
+                              >
+                                {course.registrationPath ? 'Enquire about facilitation' : 'Register / enrol'}
+                              </a>
+                            )}
                           </div>
                         </article>
                       ))}
