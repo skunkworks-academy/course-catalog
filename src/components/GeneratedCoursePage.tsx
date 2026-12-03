@@ -164,7 +164,7 @@ export default function GeneratedCoursePage({course}: GeneratedCoursePageProps):
             </ul>
           </section>
 
-          <EnrollmentGate courseId={course.courseId} courseTitle={course.title} catalogUrl={catalogueUrl}>
+          <EnrollmentGate courseId={course.courseId} courseTitle={course.title}>
             <article className={styles.courseBody}>
               <section>
                 <p className="eyebrow">Course operating model</p>

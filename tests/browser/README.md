@@ -5,6 +5,19 @@ mobile Chromium. It verifies Shopify User Permissions access states, the six
 independent assessments, historical fragments, evidence compatibility and export,
 browser-storage failure, and formative assessment interaction.
 
+Saved-evidence recovery checks also cover malformed JSON and record shapes,
+foreign/unsupported metadata, duplicate or unknown task identifiers, invalid
+field types, blocked reads and failed downloads. Rejected source text stays in
+its original browser key and can be downloaded unchanged; normal save is paused
+until the learner explicitly chooses to replace it. A changed source is checked
+again before replacement. New entries remain exportable throughout recovery.
+
+Both metadata-free saved records and recognised v1 records for the current
+course remain compatible. A valid set of reordered entries is restored in the
+course's canonical task order by stable task identifier, preserving each entry's
+evidence and historical keys. Cross-course checks cover separate Shopify
+permissions and store-operations records. All fixtures remain synthetic.
+
 ```sh
 npm install --no-audit --no-fund
 npm run build

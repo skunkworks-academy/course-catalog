@@ -190,6 +190,7 @@ html[data-theme] body main .accessGate .accessGateActions a.cardButton.cardButto
 .recordButton { border: 0; border-radius: 999px; cursor: pointer; font-weight: 800; padding: .72rem 1rem; }
 .recordButtonPrimary { background: var(--skw-blue); color: #fff; }
 .recordButtonSecondary { background: transparent; border: 1px solid var(--skw-line); color: var(--ifm-font-color-base); }
+.recordButton:disabled { cursor: not-allowed; opacity: .55; }
 
 .knowledgeCheck {
   background: var(--skw-panel);
