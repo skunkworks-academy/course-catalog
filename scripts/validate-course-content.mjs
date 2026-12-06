@@ -4,6 +4,7 @@ import {validateAffiliateAssessments} from './validate-affiliate-assessments.mjs
 import {validateShopifyPermissions} from './validate-shopify-permissions.mjs';
 import {validateShopifyOperations} from './validate-shopify-operations.mjs';
 import {validateGhpAssessments} from './validate-ghp-assessments.mjs';
+import {validateM365Licensing} from './validate-m365-licensing.mjs';
 
 const root = process.cwd();
 const courses = [
@@ -43,6 +44,7 @@ for (const course of courses) {
   if (['AFF-FND-101', 'AFF-TLF-201', 'AFF-OPS-301'].includes(course.id)) errors.push(...validateAffiliateAssessments(content, course.id));
   if (course.id === 'SHP-UPA-101') errors.push(...validateShopifyPermissions(content));
   if (course.id === 'SHP-OPS-201') errors.push(...validateShopifyOperations(content));
+  if (course.id === 'M365-LIC-101') errors.push(...validateM365Licensing(content));
   if (course.id === 'GHP-DOM-101') {
     const slugNames = [
       'deployment-model', 'actions-deployment', 'custom-domain-dns',

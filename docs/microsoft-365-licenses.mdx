@@ -17,7 +17,7 @@ import KnowledgeCheck from '@site/src/components/KnowledgeCheck';
 **Course ID:** M365-LIC-101  
 **Estimated effort:** 5–8 hours  
 **Level:** Intermediate  
-**Assessment model:** Licence inventory, allocation labs, group-based automation, billing reconciliation, capstone and evidence of capability record
+**Assessment model:** Licence inventory, allocation labs, group-based automation, billing reconciliation, seven independent competency assessments and evidence of capability record
 
 ## Capability outcome
 
@@ -400,24 +400,101 @@ Define these controls:
 - exceptions past expiry;
 - forecast variance.
 
-## Module 8 — Capstone: Govern a multi-persona tenant
+<span id="module-8--capstone-govern-a-multi-persona-tenant" />
 
-### Scenario
+## Module 8 — Independent competency assessments
 
-A 120-user organization has four personas: Office Employee, Frontline Employee, Analyst and Administrator. Licences are assigned manually, billing ownership is unclear and former employees remain licensed.
+<span id="scenario-2" />
 
-### Deliverables
+These seven assessments use separate fictional inputs. Complete them in any order; none depends on another assessment, a combined portfolio or access to a real tenant. Simulate administrative actions on paper or in a local fixture. Do not purchase, assign, remove or change real licences for these assessments.
 
-1. Subscription and SKU inventory.
-2. Persona-to-capability and persona-to-SKU matrix.
-3. Administrative role and separation-of-duties model.
-4. Group-based licensing design for all standard personas.
-5. Direct-assignment exception register.
-6. Assignment-error investigation report.
-7. Offboarding and licence-reclamation procedure.
-8. Monthly billing and utilisation dashboard design.
-9. 90-day capacity forecast.
-10. Executive recommendation with risks, savings opportunities and implementation plan.
+Assess each criterion independently using the original rubric below. An assessor may request a fresh equivalent task for a criterion that is not yet competent. The knowledge check is formative; it does not certify performance. Existing evidence-record fields retain their identifiers for compatibility. A historical entry is not automatically a passing assessment.
+
+<span id="deliverables" />
+
+### Assessment 1 — Inventory accuracy (15%)
+
+**Outcome:** Reconcile subscription, SKU and available-seat data (Module 1 and Practical Lab 1).
+
+**Input:** Fictional billing line: 40 purchased seats. Technical snapshot: 36 enabled units, 29 consumed units and 4 suspended units for SKU-A; both records describe the same reporting date.
+
+**Task:** Create a subscription and SKU inventory, calculate assignable capacity from enabled units, distinguish purchased from enabled capacity and flag the discrepancy for investigation without changing the tenant.
+
+**Evidence:** Inventory with source/date fields, capacity calculation and a documented reconciliation exception. Use the existing tenant subscription, SKU and capacity inventory evidence field.
+
+**Accept when:** Available enabled capacity is 7 seats, all 40 purchased units are accounted for as enabled or suspended in the fixture, and the reason for suspension is explicitly unverified rather than assumed.
+
+### Assessment 2 — Persona and SKU design (20%)
+
+**Outcome:** Map approved role requirements to service plans without over-entitlement (Modules 1 and 3).
+
+**Input:** Fictional plans A: email and collaboration; B: collaboration only; C: email, collaboration and advanced analytics. Office staff need email and collaboration, frontline staff need collaboration only, and analysts need all three. The administrator has the same productivity needs as office staff; administrative privilege is separate.
+
+**Task:** Build a persona-to-capability and persona-to-SKU matrix using the fictional plans. Document one exception request and its expiry/review owner; do not infer actual Microsoft SKU names, prices or eligibility from the fixture.
+
+**Evidence:** Four-persona matrix with a rationale for each assignment and a bounded exception decision.
+
+**Accept when:** Office staff and administrators map to A, frontline staff to B and analysts to C; no unnecessary service is granted and administrative privilege is not treated as a licence entitlement.
+
+### Assessment 3 — Group-based automation (20%)
+
+**Outcome:** Design and verify controlled group-based assignment (Module 4 and Practical Lab 3).
+
+**Input:** Fictional group G-A assigns SKU-A; capacity is 2 seats. Test user U1 is an eligible new member with usage location set, U2 has no usage location, and U3 is not a member but retains SKU-A through a direct assignment.
+
+**Task:** Draw a group ownership and assignment design; produce positive and negative expected results for all three users and define an error-monitoring and rollback procedure. Use synthetic records only.
+
+**Evidence:** Group design, three-case test table and the expected monitoring and rollback record.
+
+**Accept when:** U1 is eligible, U2 is withheld pending correction, U3 is not treated as a new group assignment, and removing the group assignment is not claimed to remove a direct grant.
+
+### Assessment 4 — Security and separation (15%)
+
+**Outcome:** Apply least-privilege licensing administration and safe change control (Modules 2, 3 and 7).
+
+**Input:** A fictional service desk receives one approved test-user assignment, one request to buy ten seats and one unapproved removal from an active mailbox user.
+
+**Task:** Assign approval and execution responsibilities, identify the least-privilege role categories, and write a simulated direct-assignment test record including the preconditions, expected result and rollback. Route the purchase to the authorised commercial owner and refuse the unapproved removal.
+
+**Evidence:** Role and separation-of-duties matrix plus a simulated direct assignment/removal control record; identify approvals that remain outstanding.
+
+**Accept when:** Routine allocation does not use Global Administrator, purchase and assignment duties are separated, removal is blocked pending impact and retention checks, and the test record includes positive and negative outcomes without executing any real change.
+
+### Assessment 5 — Billing and optimisation (15%)
+
+**Outcome:** Reconcile utilisation and plan capacity and reclamation safely (Module 6 and Practical Lab 4).
+
+**Input:** Fictional SKU-B has 100 enabled and purchased seats, 82 consumed; forecast demand rises by 6 seats in month 1, 5 in month 2 and 9 in month 3. Five assigned former employees are candidates for review, not approved removals.
+
+**Task:** Calculate present utilisation and a 90-day seat forecast without assuming any reclamation; define billing reconciliation metrics and a controlled review workflow for the five candidates.
+
+**Evidence:** Monthly forecast, dashboard definitions and a reclamation decision log with retention and approval checks.
+
+**Accept when:** Initial utilisation is 82%, forecast consumption is 88, 93 and 102 seats, the final shortfall is 2 seats, and no candidate is counted as reclaimed before approval and verified completion.
+
+### Assessment 6 — Troubleshooting (10%)
+
+**Outcome:** Diagnose assignment failures and inherited grants using evidence (Module 5).
+
+**Input:** Fictional user U4 has usage location set and an eligible group membership, but the assignment error reports no available units. U5 remains assigned after leaving one licensing group; the supplied record shows a second granting group.
+
+**Task:** Create an investigation report distinguishing the two cases, identify the evidence needed to verify each root cause, and propose bounded corrective actions and rechecks.
+
+**Evidence:** Two-case root-cause analysis with observed facts, hypotheses, corrective action, verification and escalation owner.
+
+**Accept when:** The capacity failure and inherited-grant case are distinguished, neither is addressed by deleting an account or disabling audit logging, and the proposed rechecks prove the intended assignment state.
+
+### Assessment 7 — Evidence quality (5%)
+
+**Outcome:** Produce a traceable, redacted licensing decision record (Module 7).
+
+**Input:** A fictional decision log claims 12 seats were saved; its only supporting record states 12 candidates were identified, and a sample note contains an unnecessary personal identifier. No approval or completed-removal evidence is supplied.
+
+**Task:** Correct the unsupported claim, redact the unnecessary identifier, record provenance and limitations, and write a concise executive recommendation separating verified facts from proposed actions.
+
+**Evidence:** Corrected governance decision and evidence-quality review with source identifiers, redaction decision and a named review responsibility (use fictional roles rather than real people).
+
+**Accept when:** Candidate identification is not reported as verified savings, personal data is removed, and the recommendation documents the missing approval and completion evidence without requiring any other assessment's artefacts.
 
 ### Assessment rubric
 
@@ -479,6 +556,7 @@ A 120-user organization has four personas: Office Employee, Frontline Employee, 
     'Billing reconciliation, reclamation plan and 90-day forecast',
     'Capstone governance pack and executive recommendation'
   ]}
+  taskLabels={{'Capstone governance pack and executive recommendation': 'Governance decision and evidence-quality review'}}
 />
 
 ## Official reference set
