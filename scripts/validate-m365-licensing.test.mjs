@@ -43,7 +43,7 @@ function independenceCases(course) {
     ['project after rubric', course.replace('<KnowledgeCheck', 'Complete a combined licensing governance project.\n\n<KnowledgeCheck'), 'combined-project terminology'],
     ['project in assessment model', course.replace('seven independent competency assessments and evidence', 'a combined governance project and seven independent competency assessments and evidence'), 'combined-project terminology'],
     ['intro reflow remains valid', course.replace(intro + ' Complete', intro + '\nComplete'), null],
-    ['legitimate product name in unrelated lesson remains valid', course.replace('### 1.1 Commercial hierarchy', '### 1.1 Commercial hierarchy\n\nProject Online is a product name.'), null],
+    ['legitimate product name in unrelated lesson requires review', course.replace('### 1.1 Commercial hierarchy', '### 1.1 Commercial hierarchy\n\nProject Online is a product name.'), 'course source changed since independence review'],
   ];
 }
 for (const [name,input,reason] of independenceCases(course)) test(name,()=>{
@@ -51,4 +51,37 @@ for (const [name,input,reason] of independenceCases(course)) test(name,()=>{
   const errors=validateM365Licensing(input);
   if (reason) assert.ok(errors.some(error=>error.includes(reason)), errors.join('; '));
   else assert.deepEqual(errors,[]);
+});
+
+const reviewRequired = 'course source changed since independence review';
+const implicitCases = [
+  ['prior output', 'without changing the tenant.', 'without changing the tenant. Use the matrix you created earlier.'],
+  ['named assessment', 'Use synthetic records only.', 'Use synthetic records only. Reuse the output from Persona and SKU design.'],
+  ['ordinal dependency', 'Use synthetic records only.', 'Use synthetic records only. Complete the second assessment first.'],
+  ['number word dependency', 'Use synthetic records only.', 'Use synthetic records only. Attach your work from assessment two.'],
+  ['hyphenated dependency', 'Use synthetic records only.', 'Use synthetic records only. Use Assessment-2 results.'],
+  ['dependent input', 'Fictional group G-A assigns SKU-A;', 'Use the inventory you prepared earlier. Fictional group G-A assigns SKU-A;'],
+  ['rubric dependency', 'Artefacts are complete, redacted and reproducible', "Artefacts are complete, redacted and reproducible and include every earlier task's output"],
+  ['post-rubric dependency', '<KnowledgeCheck', 'Before receiving a pass, hand in all seven outputs together.\n\n<KnowledgeCheck'],
+  ['dependency in lesson', '## Module 7 — Licence governance operating model', '## Module 7 — Licence governance operating model\n\nEach learner must finish the prior assessment before attempting the next.'],
+  ['dependency in assessment model', 'seven independent competency assessments and evidence of capability record', 'seven independent competency assessments and evidence of capability record; only award competence after all seven outputs are handed in together'],
+  ['missing assessment model', /^\*\*Assessment model:\*\*.*\n/m, ''],
+  ['Markdown dependency', 'Use synthetic records only.', 'Use synthetic records only. Import [the earlier matrix](#assessment-2--persona-and-sku-design-20).'],
+  ['formative quiz becomes gate', 'Usage location, available capacity and the assignment model are core prerequisites.', 'Usage location, available capacity and the assignment model are core prerequisites. A passing quiz score is required before attempting any independent task.'],
+  ['combined evidence without terminology', 'Four-persona matrix with a rationale', 'One packet containing all earlier work and a four-persona matrix with a rationale'],
+  ['blank competency description', 'Commercial and technical records reconcile', ' '],
+];
+for (const [name, before, after] of implicitCases) test(name, () => {
+  const input = course.replace(before, after);
+  assert.notEqual(input, course, 'mutation must change the fixture');
+  const errors = validateM365Licensing(input);
+  assert.ok(errors.some(error => error.includes(reviewRequired)), errors.join('; '));
+});
+
+test('neutral lesson edit requests review without misclassifying product terminology', () => {
+  const input = course.replace('### 1.1 Commercial hierarchy', '### 1.1 Commercial hierarchy\n\nProject Online is a product name.');
+  assert.notEqual(input, course);
+  const errors = validateM365Licensing(input);
+  assert.ok(errors.some(error => error.includes(reviewRequired)));
+  assert.ok(!errors.some(error => error.includes('combined-project terminology')));
 });

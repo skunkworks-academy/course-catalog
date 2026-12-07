@@ -1,4 +1,23 @@
 /* Course-specific compatibility and independent assessment contract. */
+import {createHash} from 'node:crypto';
+
+// Review baseline: 8376d08526323c661818642b73542d422e217fa4.
+// All authored course text is in scope: dependencies can also appear in
+// lesson prose, rubric descriptions, or formative quiz guidance. A change
+// requires an explicit independence review before updating this digest.
+// Do not regenerate it automatically in CI.
+const reviewedSourceSha256 = 'd54d3347d1d1e8a1c449fd3c3ebdcc386474b6af82ca08d71861fe2bcfcee42a';
+
+export function m365LicensingReviewDigest(content) {
+  // Preserve Markdown/MDX structure everywhere except the already-approved
+  // plain-text independence introduction's line reflow. CRLF is portable.
+  const canonical = content.replace(/\r\n/g, '\n').replace(
+    /(<span id="scenario-2" \/>\n\n)([\s\S]*?)(\n\n<span id="deliverables" \/>)/,
+    (_, start, intro, end) => start + intro.replace(/\n+/g, ' ') + end,
+  );
+  return createHash('sha256').update(canonical, 'utf8').digest('hex');
+}
+
 function validateIndependence(content, module, section, headings, add) {
   // This is a course-specific authoring contract, not a general semantic
   // classifier. Changing the approved independence statement needs review.
@@ -34,6 +53,9 @@ export function validateM365Licensing(content){
   content=content.replace(/\r\n/g,'\n');
   const errors=[],prefix='M365-LIC-101: ';
   const add=message=>errors.push(prefix+message);
+  if (m365LicensingReviewDigest(content) !== reviewedSourceSha256) {
+    add('course source changed since independence review; review required');
+  }
   const anchors=['module-8--capstone-govern-a-multi-persona-tenant','scenario-2','deliverables'];
   for(const id of anchors){
     const anchor='<span id="'+id+'" />';
