@@ -15,7 +15,7 @@ import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
 <McpAzureModuleNav current={4} />
 
 :::caution Prototype boundary
-The prototype covers explicitly granted subscriptions, VM inventory and status, bounded average CPU metrics and cost reads. It has mocked tests and a local synthetic demo—not hosted customer access, persistent grants, notifications or change tools.
+The preview covers explicitly granted subscriptions, VM inventory and status, bounded average CPU metrics and cost reads. It has mocked tests, a disposable-lab specification and local synthetic data. It is not hosted customer access, a provisioned Academy subscription, notifications or change tools.
 :::
 
 ## Measurable outcomes
@@ -28,7 +28,7 @@ The prototype covers explicitly granted subscriptions, VM inventory and status, 
 
 ## Lab 4 — Preview threat and control model
 
-Create a fictional subscription grant with expiry and allowed read tools. Add denial tests for a different subscription, expired grant and attempted VM start. Design—but do not execute—a two-person approval flow for a future VM restart.
+Create a fictional subscription grant with expiry and allowed read tools. Add denial tests for a different subscription, expired or revoked consent, and attempted VM start. Design—but do not execute—a two-person approval flow for a future VM restart. The approved proposal must bind the exact dry-run digest to a short-lived approval and immutable audit ID.
 
 **Evidence:** threat model, denial tests and approval flow. **Acceptance:** the result is labelled simulation and creates no Azure resource or cost.
 
