@@ -376,6 +376,18 @@ const publishedCourses: CatalogCourse[] = [
     source: 'published',
   },
   {
+    courseId: 'MCP-AZM-101',
+    title: 'Microsoft 365 and Azure MCP Operations',
+    deliveryMode: 'Self-Paced',
+    category: 'Microsoft Technologies',
+    level: 'Intermediate',
+    estimatedEffort: '4–6 hours',
+    description: 'Operate tenant-aware Microsoft cloud read tools safely, distinguish production capability from preview work, and produce auditable troubleshooting evidence.',
+    route: '/courses/microsoft-365-azure-mcp-operations',
+    contentStatus: 'Published learning journey with synthetic labs',
+    source: 'published',
+  },
+  {
     courseId: 'SEC-OSINT-201',
     title: 'Open-Source Intelligence (OSINT) Gathering with Recon-ng and Shodan',
     deliveryMode: 'Self-Paced',

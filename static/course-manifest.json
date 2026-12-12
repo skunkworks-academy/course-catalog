@@ -72,6 +72,25 @@
       "evidenceOfCapability": true
     },
     {
+      "courseId": "MCP-AZM-101",
+      "title": "Microsoft 365 and Azure MCP Operations",
+      "path": "/courses/microsoft-365-azure-mcp-operations",
+      "category": "Microsoft 365 administration",
+      "durationHours": "4-6",
+      "level": "Intermediate",
+      "evidenceOfCapability": true,
+      "contentAccess": "authenticated-active-enrolment",
+      "releaseState": "published",
+      "registrationPath": "/course-registration/?course=MCP-AZM-101",
+      "modules": [
+        {"path": "/courses/microsoft-365-azure-mcp-operations/module-01-service-and-trust-boundaries", "title": "Service and trust boundaries"},
+        {"path": "/courses/microsoft-365-azure-mcp-operations/module-02-identity-consent-and-tenant-isolation", "title": "Identity, consent and tenant isolation"},
+        {"path": "/courses/microsoft-365-azure-mcp-operations/module-03-microsoft-365-read-operations", "title": "Microsoft 365 read operations"},
+        {"path": "/courses/microsoft-365-azure-mcp-operations/module-04-azure-read-operations-preview", "title": "Azure read operations preview"},
+        {"path": "/courses/microsoft-365-azure-mcp-operations/module-05-operations-troubleshooting-and-capstone", "title": "Operations, troubleshooting and capstone"}
+      ]
+    },
+    {
       "courseId": "SEC-OSINT-201",
       "title": "Open-Source Intelligence (OSINT) Gathering with Recon-ng and Shodan",
       "path": "/courses/open-source-intelligence-gathering",
