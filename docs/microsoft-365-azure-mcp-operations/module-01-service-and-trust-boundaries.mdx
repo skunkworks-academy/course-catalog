@@ -1,0 +1,39 @@
+---
+id: module-01-service-and-trust-boundaries
+slug: /microsoft-365-azure-mcp-operations/module-01-service-and-trust-boundaries
+title: Module 1 — Service and trust boundaries
+sidebar_label: 01. Service and trust boundaries
+description: Map the MCP service boundary and classify available, preview and proposed capability.
+---
+import EnrollmentGate from '@site/src/components/EnrollmentGate';
+import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
+
+# Module 1 — Service and trust boundaries
+
+**Module 1 of 5 · 40–55 minutes**
+
+<McpAzureModuleNav current={1} />
+
+## Measurable outcomes
+
+- Trace a request from operator through identity, grant policy and Microsoft API.
+- Classify functions as available, preview, proposed or excluded.
+- Explain why an MCP tool catalogue is not evidence of successful production access.
+
+The service is a policy-enforcing boundary between an authenticated AI client and Microsoft cloud APIs. Current production scope is deliberately read-only. Azure reads are still prototype work, while tenant changes, billing and Partner Center operations are excluded.
+
+<EnrollmentGate courseId="MCP-AZM-101" courseTitle="Microsoft 365 and Azure MCP Operations">
+
+## Lab 1 — Capability and trust register
+
+Create a diagram with five nodes: operator, AI client, Entra validation, explicit grant policy and provider API. Add a register classifying user reads, licence capacity, service health, Azure VM status, VM start and Partner Center billing.
+
+**Evidence:** dated diagram, maturity register, assumptions and two denial conditions. **Acceptance:** no preview or excluded function is represented as live.
+
+</EnrollmentGate>
+
+## Checkpoint
+
+Authentication proves an identity. It does not by itself authorize a tenant, tool or operation.
+
+<McpAzureModuleNav current={1} />

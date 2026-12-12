@@ -68,7 +68,21 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Microsoft 365 administration',
       collapsed: false,
-      items: ['microsoft-365-licenses'],
+      items: [
+        'microsoft-365-licenses',
+        {
+          type: 'category',
+          label: 'Microsoft 365 and Azure MCP Operations',
+          items: [
+            'microsoft-365-azure-mcp-operations',
+            'microsoft-365-azure-mcp-operations/module-01-service-and-trust-boundaries',
+            'microsoft-365-azure-mcp-operations/module-02-identity-consent-and-tenant-isolation',
+            'microsoft-365-azure-mcp-operations/module-03-microsoft-365-read-operations',
+            'microsoft-365-azure-mcp-operations/module-04-azure-read-operations-preview',
+            'microsoft-365-azure-mcp-operations/module-05-operations-troubleshooting-and-capstone',
+          ],
+        },
+      ],
     },
     {
       type: 'category',

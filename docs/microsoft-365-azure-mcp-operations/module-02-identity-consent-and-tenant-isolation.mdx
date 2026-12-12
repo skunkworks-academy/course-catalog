@@ -1,0 +1,41 @@
+---
+id: module-02-identity-consent-and-tenant-isolation
+slug: /microsoft-365-azure-mcp-operations/module-02-identity-consent-and-tenant-isolation
+title: Module 2 — Identity, consent and tenant isolation
+sidebar_label: 02. Identity, consent and tenant isolation
+description: Separate token validation, API consent, explicit tenant grants and tool policy.
+---
+import EnrollmentGate from '@site/src/components/EnrollmentGate';
+import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
+
+# Module 2 — Identity, consent and tenant isolation
+
+**Module 2 of 5 · 45–60 minutes**
+
+<McpAzureModuleNav current={2} />
+
+## Measurable outcomes
+
+- Evaluate issuer, audience, expiry and caller identity as distinct token checks.
+- Explain API consent separately from application authorization.
+- Design explicit, expiring per-caller tenant grants.
+
+```text
+caller → token validation → API consent → tenant grant → tool scope → provider API
+```
+
+:::warning Sensitive information
+Never include bearer tokens, client secrets, private keys, personal data or customer identifiers in course evidence. Record only redacted claims, correlation IDs and fictional tenant values.
+:::
+
+<EnrollmentGate courseId="MCP-AZM-101" courseTitle="Microsoft 365 and Azure MCP Operations">
+
+## Lab 2 — Authorization decision table
+
+Use `operator@example.invalid` and two fictional tenants. Test allowed tenant, wrong tenant, expired grant, wrong tool and missing delegated scope. For each, identify the rejecting control and safe audit fields.
+
+**Evidence:** decision table plus a least-privilege grant schema. **Acceptance:** every denial happens before provider data is returned.
+
+</EnrollmentGate>
+
+<McpAzureModuleNav current={2} />

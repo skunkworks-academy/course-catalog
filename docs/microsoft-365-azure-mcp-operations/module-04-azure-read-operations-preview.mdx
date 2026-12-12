@@ -1,0 +1,37 @@
+---
+id: module-04-azure-read-operations-preview
+slug: /microsoft-365-azure-mcp-operations/module-04-azure-read-operations-preview
+title: Module 4 — Azure read operations preview
+sidebar_label: 04. Azure read operations preview
+description: Evaluate the mocked Azure Cloud Manager prototype and controls needed for future operations.
+---
+import EnrollmentGate from '@site/src/components/EnrollmentGate';
+import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
+
+# Module 4 — Azure read operations preview
+
+**Module 4 of 5 · 40–55 minutes**
+
+<McpAzureModuleNav current={4} />
+
+:::caution Prototype boundary
+The prototype covers explicitly granted subscriptions, VM inventory and status, bounded average CPU metrics and cost reads. It has mocked tests and a local synthetic demo—not hosted customer access, persistent grants, notifications or change tools.
+:::
+
+## Measurable outcomes
+
+- Explain the difference between mocked validation and live customer verification.
+- Define bounded Azure subscription grants.
+- Specify approval, audit, dry-run and rollback controls required before writes.
+
+<EnrollmentGate courseId="MCP-AZM-101" courseTitle="Microsoft 365 and Azure MCP Operations">
+
+## Lab 4 — Preview threat and control model
+
+Create a fictional subscription grant with expiry and allowed read tools. Add denial tests for a different subscription, expired grant and attempted VM start. Design—but do not execute—a two-person approval flow for a future VM restart.
+
+**Evidence:** threat model, denial tests and approval flow. **Acceptance:** the result is labelled simulation and creates no Azure resource or cost.
+
+</EnrollmentGate>
+
+<McpAzureModuleNav current={4} />

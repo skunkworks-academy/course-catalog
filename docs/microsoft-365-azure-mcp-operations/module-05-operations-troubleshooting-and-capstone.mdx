@@ -1,0 +1,59 @@
+---
+id: module-05-operations-troubleshooting-and-capstone
+slug: /microsoft-365-azure-mcp-operations/module-05-operations-troubleshooting-and-capstone
+title: Module 5 — Operations, troubleshooting and capstone
+sidebar_label: 05. Troubleshooting and capstone
+description: Diagnose identity, grant, provider and service failures and complete an evidence-led capstone.
+---
+import EnrollmentGate from '@site/src/components/EnrollmentGate';
+import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
+
+# Module 5 — Operations, troubleshooting and capstone
+
+**Module 5 of 5 · 70–100 minutes**
+
+<McpAzureModuleNav current={5} />
+
+## Troubleshooting sequence
+
+1. Confirm environment, tenant and time window.
+2. Verify token metadata without copying token material.
+3. Check the explicit tenant and tool grant.
+4. Inspect provider health, status code and correlation ID.
+5. Record a redacted result, owner and next safe action.
+
+| Symptom | Boundary | Safe next check |
+|---|---|---|
+| 401 | Authentication | issuer, audience and expiry |
+| 403 | Consent or grant | API permission, tenant and tool scope |
+| Empty result | Scope or source | filters, tenant and source evidence |
+| 5xx / timeout | Provider or runtime | service health, logs and correlation ID |
+
+<EnrollmentGate courseId="MCP-AZM-101" courseTitle="Microsoft 365 and Azure MCP Operations">
+
+## Capstone — Governed incident investigation
+
+Investigate a fictional Microsoft 365 access failure. Submit:
+
+- an annotated trust-boundary diagram;
+- capability and maturity register;
+- authorization decision record;
+- chronological operational evidence;
+- excluded causes and remaining uncertainty;
+- recovery proposal identifying any approval required;
+- 200–300 word reflection.
+
+## Rubric (100 points)
+
+| Criterion | Weight |
+|---|---:|
+| Technical accuracy and boundary control | 30 |
+| Evidence, provenance and reproducibility | 25 |
+| Security, privacy and tenant isolation | 25 |
+| Communication, uncertainty and next actions | 20 |
+
+Proposed pass threshold: 70/100 with no critical secret disclosure, cross-tenant access, fabricated production claim or unauthorized change. Completion of this static course does not itself award a verified credential.
+
+</EnrollmentGate>
+
+<McpAzureModuleNav current={5} />
