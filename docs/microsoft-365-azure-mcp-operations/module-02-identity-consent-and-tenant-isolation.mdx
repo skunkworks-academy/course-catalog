@@ -22,6 +22,8 @@ import McpAzureModuleNav from '@site/src/components/McpAzureModuleNav';
 
 ```text
 caller → token validation → API consent → tenant grant → tool scope → provider API
+
+Grants and customer consent are separate lifecycle records. Each may expire, and either may be revoked. A valid identity must be denied when the grant is suspended or revoked, its expiry has passed, or the linked customer-consent record has expired or been withdrawn.
 ```
 
 :::warning Sensitive information
