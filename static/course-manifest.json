@@ -9,6 +9,19 @@
   },
   "courses": [
     {
+      "courseId": "SKA-DP-101",
+      "title": "Cluster operations with IBM Storage Defender Data Protect",
+      "path": "/courses/storage-defender-cluster-operations",
+      "category": "Storage and data protection",
+      "durationHours": "4",
+      "level": "Foundation",
+      "evidenceOfCapability": false,
+      "contentAccess": "public",
+      "releaseState": "pilot",
+      "assessmentStatus": "facilitated-enquiry-only",
+      "registrationPath": "/course-registration/?course=SKA-DP-101"
+    },
+    {
       "courseId": "AFF-FND-101",
       "title": "Affiliate Marketing Foundations: Platforms, Offers and Trust",
       "path": "/courses/affiliate-marketing-foundations",

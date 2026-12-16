@@ -114,6 +114,19 @@ const deliveryStyles = [
 
 const publishedCourses: CatalogCourse[] = [
   {
+    courseId: 'SKA-DP-101',
+    title: 'Cluster operations with IBM Storage Defender Data Protect',
+    deliveryMode: 'Self-Paced',
+    category: 'Storage and data protection',
+    level: 'Foundation',
+    estimatedEffort: '4 hours',
+    description: 'Plan a four-node cluster, test its network, simulate a node addition and decide when an upgrade can proceed. Eight hands-on browser labs use fictional infrastructure.',
+    route: '/courses/storage-defender-cluster-operations',
+    contentStatus: 'Public pilot · Practice feedback only. Independent subject review is pending.',
+    registrationPath: '/course-registration/?course=SKA-DP-101',
+    source: 'published',
+  },
+  {
     courseId: 'WEB-INF-101',
     title: 'Website Infrastructure Essentials: DNS, Hosting and HTTP',
     deliveryMode: 'Self-Paced',
