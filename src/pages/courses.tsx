@@ -3,7 +3,12 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import manifest from '../../static/course-manifest.json';
 import styles from './courses.module.css';
+
+const pilotIds = new Set(
+  manifest.courses.filter(entry => entry.releaseState === 'pilot').map(entry => entry.courseId),
+);
 
 type CourseType = {
   name: string;
@@ -113,6 +118,19 @@ const deliveryStyles = [
 ];
 
 const publishedCourses: CatalogCourse[] = [
+  {
+    courseId: 'SKA-DP-101',
+    title: 'Cluster operations with IBM Storage Defender Data Protect',
+    deliveryMode: 'Self-Paced',
+    category: 'Storage and data protection',
+    level: 'Foundation',
+    estimatedEffort: '4 hours',
+    description: 'Plan a four-node cluster, test its network, simulate a node addition and decide when an upgrade can proceed. Eight hands-on browser labs use fictional infrastructure.',
+    route: '/courses/storage-defender-cluster-operations',
+    contentStatus: 'Public pilot · Practice feedback only. Independent subject review is pending.',
+    registrationPath: '/course-registration/?course=SKA-DP-101',
+    source: 'published',
+  },
   {
     courseId: 'WEB-INF-101',
     title: 'Website Infrastructure Essentials: DNS, Hosting and HTTP',
@@ -763,6 +781,8 @@ export default function CoursesLandingPage(): React.JSX.Element {
                             <span className={styles.courseCode}>{course.courseId}</span>
                             {course.releaseState === 'preview' ? (
                               <span className={styles.featuredBadge}>Public preview</span>
+                            ) : pilotIds.has(course.courseId) ? (
+                              <span className={styles.featuredBadge}>Public pilot</span>
                             ) : course.source === 'published' && <span className={styles.featuredBadge}>Published</span>}
                           </div>
                           <h4>{course.title}</h4>
@@ -774,6 +794,9 @@ export default function CoursesLandingPage(): React.JSX.Element {
                           <p>{course.description}</p>
                           {course.releaseState === 'preview' && (
                             <p><strong>Preview limitations:</strong> {course.contentStatus}</p>
+                          )}
+                          {pilotIds.has(course.courseId) && (
+                            <p>Independent subject review is pending. Enquire about facilitated assessment.</p>
                           )}
                           <div className={styles.offeringFooter}>
                             {course.source === 'standalone' ? (

@@ -2,6 +2,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   courseSidebar: [
+    'storage-defender-cluster-operations',
     'dp101-ai-foundations',
     {
       type: 'category',
