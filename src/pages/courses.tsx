@@ -3,7 +3,12 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import manifest from '../../static/course-manifest.json';
 import styles from './courses.module.css';
+
+const pilotIds = new Set(
+  manifest.courses.filter(entry => entry.releaseState === 'pilot').map(entry => entry.courseId),
+);
 
 type CourseType = {
   name: string;
@@ -776,6 +781,8 @@ export default function CoursesLandingPage(): React.JSX.Element {
                             <span className={styles.courseCode}>{course.courseId}</span>
                             {course.releaseState === 'preview' ? (
                               <span className={styles.featuredBadge}>Public preview</span>
+                            ) : pilotIds.has(course.courseId) ? (
+                              <span className={styles.featuredBadge}>Public pilot</span>
                             ) : course.source === 'published' && <span className={styles.featuredBadge}>Published</span>}
                           </div>
                           <h4>{course.title}</h4>
@@ -787,6 +794,9 @@ export default function CoursesLandingPage(): React.JSX.Element {
                           <p>{course.description}</p>
                           {course.releaseState === 'preview' && (
                             <p><strong>Preview limitations:</strong> {course.contentStatus}</p>
+                          )}
+                          {pilotIds.has(course.courseId) && (
+                            <p>Independent subject review is pending. Enquire about facilitated assessment.</p>
                           )}
                           <div className={styles.offeringFooter}>
                             {course.source === 'standalone' ? (
