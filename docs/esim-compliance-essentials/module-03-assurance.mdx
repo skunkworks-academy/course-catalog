@@ -1,0 +1,58 @@
+---
+id: module-03-assurance
+slug: /esim-compliance-essentials/module-03-assurance
+title: "Module 3 \u2014 Understand compliance evidence and certification"
+sidebar_label: "03. Understand compliance evidence and certification"
+description: "Understand compliance evidence and certification: practical learning, official standards, evidence and reflection."
+hide_title: true
+---
+
+import RoleCourseNav from '@site/src/components/RoleCourseNav';
+import '@site/src/css/esim-course.css';
+
+<div className="esim-course">
+
+<section className="esim-course-intro" aria-labelledby="esim-title">
+<p className="esim-kicker">Telecommunications / SWA-ESIM-COMP-101 / Public pilot</p>
+<h1 id="esim-title">Module 3 — Understand compliance evidence and certification</h1>
+<p className="esim-meta">Module 3 of 5 · 10 minutes</p>
+<div className="esim-actions"><a className="esim-primary" href="/courses/esim-compliance-essentials/module-04-trust">Next lesson</a><a className="esim-secondary" href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></div>
+</section>
+
+<div className="esim-status"><strong>Public pilot.</strong> Independent subject review is pending. This independent course is based on GSMA public material; it does not confer GSMA certification or approval. No learner records, grades, or progress are saved by these pages.</div>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={3} />
+
+<p>GSMA assurance is product-specific. A compliance declaration is not a substitute for security evaluation, functional testing or site security accreditation. What must be demonstrated depends on the component and the active specification branch. A commercial product can implement parts of a system while relying on partners for the others.</p>
+
+<div role="region" aria-label="Reference table" className="esim-tablewrap" tabIndex={0}><table><thead><tr><th scope="col">Component</th><th scope="col">Evidence pathway (high-level)</th></tr></thead><tbody><tr><td>eUICC</td><td>Certified chip/platform and secure software, applicable protection profiles, SAS-UP production site and recognised functional certification (GlobalPlatform).</td></tr>
+<tr><td>SM-DP+ / SM-DS</td><td>SAS-SM for relevant service sites; applicable server functional evidence via permitted vendor/third-party testing.</td></tr>
+<tr><td>Consumer device / LPAd</td><td>Applicable device/LPA functional certification, commonly GCF or PTCRB; confirm product-specific requirements.</td></tr>
+<tr><td>IoT device / IPA</td><td>Applicable SGP.33 device / IPA functional evidence and recognised certification pathway.</td></tr>
+<tr><td>eIM</td><td>Applicable SGP.33 functional evidence and security evaluation under the relevant branch; SAS-SM or permitted third-party security assessment where applicable.</td></tr></tbody></table></div>
+
+<h3>Three evidence pillars</h3>
+
+<ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>Product security</strong><span>Secure element and software protected against relevant threats.</span></li>
+<li><strong>Site security</strong><span>Accredited manufacturing or service sites where required.</span></li>
+<li><strong>Functional interoperability</strong><span>Applicable tests prove specification behaviour.</span></li>
+<li><strong>Declaration</strong><span>Product-specific supporting evidence with matching Annex A forms.</span></li></ol>
+
+<p>For a particular eUICC, the relevant secure IC and eUICC protection profile versions must be checked in the current applicability table. Do not assume that every role has the same protection profile, SAS process or certification body. A generic ISO audit, TLS certificate or successful demonstration alone does not establish eSIM compliance.</p>
+
+<div className="esim-lab"><h3>Exercise 3 · evidence gap audit</h3><ol><li>Identify the role your product owns versus a partner-owned role.</li>
+<li>Open the applicable Annex A/C; list the evidence type required for that role.</li>
+<li>For each type, note verified document reference, owner and date, or write “not verified”. Do not invent certificate references.</li></ol><p><strong>Evidence to keep:</strong> A product-specific evidence matrix with at least one explicitly described gap.</p><p className="esim-small">Cleanup: keep the worksheet only; discard secret-bearing notes. This exercise does not access or change a live subscription.</p></div>
+
+<details className="esim-check"><summary>Knowledge check · A cloud provider holds a general security accreditation. Does that prove an SM-DP+ is compliant?</summary><p><strong>Feedback:</strong> No. Verify the specific service sites, functional test evidence, relevant product version and GSMA declaration/confirmation. General cloud security is not a substitute.</p></details>
+
+<ul className="esim-sources"><li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/compliance/">GSMA eSIM compliance overview</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/esim-compliance-and-industry-certifications/">GSMA industry certification framework</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v2-7/">SGP.24 v2.7 and Annexes A/C</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v3-2-1/">SGP.24 v3.2.1 and Annexes A/C</a></li></ul>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={3} />
+
+<p><a href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></p>
+
+</div>

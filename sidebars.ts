@@ -6,6 +6,20 @@ const sidebars: SidebarsConfig = {
     'dp101-ai-foundations',
     {
       type: 'category',
+      label: 'eSIM compliance and telecommunications',
+      collapsed: false,
+      items: [
+        'esim-compliance-essentials',
+        'esim-compliance-essentials/module-01-ecosystem',
+        'esim-compliance-essentials/module-02-standards',
+        'esim-compliance-essentials/module-03-assurance',
+        'esim-compliance-essentials/module-04-trust',
+        'esim-compliance-essentials/module-05-simphone',
+        'esim-compliance-essentials/module-06-capstone',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Academic teaching and editorial practice',
       items: [
         {type: 'category', label: "Software Engineering Lecturer Practice", items: ['software-engineering-lecturer', 'software-engineering-lecturer/module-01-requirements-and-tests', 'software-engineering-lecturer/module-02-design-and-algorithms', 'software-engineering-lecturer/module-03-digital-image-processing', 'software-engineering-lecturer/module-04-teaching-capstone']},

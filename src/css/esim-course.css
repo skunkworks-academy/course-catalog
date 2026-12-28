@@ -1,0 +1,70 @@
+/* Academy shared semantic component contract. Scope the learning extension; never
+   change the central navigation, footer or other courses' global theme. */
+.esim-course {
+  --esim-surface: var(--swa-surface, var(--skw-panel));
+  --esim-raised: var(--swa-surface-raised, var(--ifm-background-color));
+  --esim-text: var(--swa-text, var(--ifm-font-color-base));
+  --esim-muted: var(--swa-text-muted, var(--skw-slate));
+  --esim-border: var(--swa-border, var(--skw-line));
+  --esim-action: var(--swa-action, var(--ifm-font-color-base));
+  --esim-on-action: var(--swa-action-text, var(--ifm-background-color));
+  --esim-focus: var(--swa-focus, var(--ifm-color-primary));
+  --esim-radius: var(--swa-radius-surface, 1rem);
+  min-width: 0;
+  color: var(--esim-text);
+}
+.esim-course .esim-course-intro {
+  border: 1px solid var(--esim-border);
+  border-radius: var(--esim-radius);
+  background: var(--esim-surface);
+  padding: clamp(1rem, 4vw, 2.25rem);
+  margin-block: 1rem 1.25rem;
+}
+.esim-course .esim-course-intro h1 {
+  font-family: var(--swa-font-display, var(--ifm-heading-font-family));
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  color: var(--esim-text);
+  margin: .5rem 0 .75rem;
+  overflow-wrap: anywhere;
+}
+.esim-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--esim-muted); margin: 0; }
+.esim-meta, .esim-small { color: var(--esim-muted); }
+.esim-small { font-size: .87rem; }
+.esim-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .65rem; }
+.esim-course .esim-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1rem; border-radius: var(--swa-radius-control,.5rem); border: 1px solid var(--esim-border); font-weight: 700; text-decoration: none; }
+.esim-course .esim-actions .esim-primary { background: var(--esim-action); color: var(--esim-on-action) !important; border-color: var(--esim-action); }
+.esim-course .esim-actions .esim-secondary { background: var(--esim-raised); color: var(--esim-text); }
+.esim-course :is(a,summary,[tabindex]):focus-visible { outline: 3px solid var(--esim-focus); outline-offset: 3px; }
+.esim-course .esim-status, .esim-course .esim-notice { padding: .85rem 1rem; border: 1px solid var(--esim-border); border-inline-start: 4px solid var(--esim-text); border-radius: var(--swa-radius-control,.5rem); background: var(--esim-raised); }
+.esim-course .esim-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; margin-block: 1rem; }
+.esim-stats > div { border: 1px solid var(--esim-border); background: var(--esim-surface); padding: 1rem; border-radius: var(--esim-radius); }
+.esim-stats strong,.esim-stats span { display:block; overflow-wrap:anywhere; }
+.esim-stats strong { font-size:1.2rem; }
+.esim-stats span { color:var(--esim-muted); font-size:.86rem; }
+.esim-lead { font-size: 1.15rem; }
+.esim-course h2 { border-top: 1px solid var(--esim-border); padding-top: 1rem; margin-top: 1.8rem; }
+.esim-course .esim-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.65rem; list-style:none; padding:0; margin:1rem 0; counter-reset:steps; }
+.esim-flow li { border:1px solid var(--esim-border); padding:.9rem; border-radius:var(--esim-radius); background:var(--esim-surface); counter-increment:steps; min-width:0; }
+.esim-flow li::before { content: counter(steps, decimal-leading-zero); display:block; width:fit-content; border:1px solid var(--esim-border); padding:.15rem .5rem; border-radius:var(--swa-radius-control,.5rem); font-size:.8rem; font-weight:800; margin-bottom:.4rem; }
+.esim-flow strong,.esim-flow span { display:block; overflow-wrap:anywhere; }
+.esim-flow span { color:var(--esim-muted); font-size:.92rem; margin-top:.35rem; }
+.esim-course .esim-tablewrap { width:100%; overflow-x:auto; border:1px solid var(--esim-border); border-radius:var(--esim-radius); margin-block:1rem; }
+.esim-course .esim-tablewrap table { width:100%; min-width:0; margin:0; display:table; font-size:.92rem; }
+.esim-course .esim-tablewrap :is(th,td) { min-width:0; overflow-wrap:anywhere; text-align:left; vertical-align:top; border-color:var(--esim-border); }
+.esim-course .esim-tablewrap th { background:var(--esim-raised); }
+.esim-lab { padding:1rem; margin-block:1.4rem; border:1px solid var(--esim-border); border-inline-start:4px solid var(--esim-text); border-radius:var(--esim-radius); background:var(--esim-raised); }
+.esim-lab h3 { margin-top:0; }
+.esim-course .esim-check { padding:.85rem 1rem; border:1px solid var(--esim-border); border-radius:var(--esim-radius); background:var(--esim-surface); margin-block:1rem; }
+.esim-check summary { cursor:pointer; font-weight:700; min-height:44px; display:list-item; }
+.esim-check[open] summary { border-bottom:1px solid var(--esim-border); padding-bottom:.6rem; margin-bottom:.75rem; }
+.esim-module-list li { border-bottom:1px solid var(--esim-border); padding:.6rem 0; }
+.esim-module-list span { margin-inline-start:.5rem; color:var(--esim-muted); }
+.esim-sources { font-size:.9rem; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .esim-course .esim-stats { grid-template-columns:1fr; }
+  .esim-course .esim-actions a { width:100%; justify-content:center; text-align:center; }
+  .esim-course .esim-tablewrap table { min-width:420px; }
+}
+@media(prefers-reduced-motion:reduce) { .esim-course *, .esim-course *::before,.esim-course *::after { animation:none!important; transition:none!important; } }

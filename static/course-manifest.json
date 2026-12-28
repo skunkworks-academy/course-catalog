@@ -9,6 +9,19 @@
   },
   "courses": [
     {
+      "courseId": "SWA-ESIM-COMP-101",
+      "title": "GSMA eSIM Compliance Essentials",
+      "path": "/courses/esim-compliance-essentials",
+      "category": "Telecommunications and mobile networks",
+      "durationHours": "1",
+      "level": "Foundation",
+      "evidenceOfCapability": false,
+      "contentAccess": "public",
+      "releaseState": "pilot",
+      "assessmentStatus": "facilitated-enquiry-only",
+      "registrationPath": "/course-registration/?course=SWA-ESIM-COMP-101"
+    },
+    {
       "courseId": "SKA-DP-101",
       "title": "Cluster operations with IBM Storage Defender Data Protect",
       "path": "/courses/storage-defender-cluster-operations",
