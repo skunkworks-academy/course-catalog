@@ -15,11 +15,20 @@ for(const theme of ['light','dark']) {
    await expect(page.locator('.esim-course a[href*="course-registration/?course=SWA-ESIM-COMP-101"]').first()).toBeVisible();
    await expect(page.locator('.esim-course .ghp-course-navigation').first()).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
-   if(i>0&&i<6) {
-    const check=page.locator('.esim-check').first();
-    await check.locator('summary').click();
-    await expect(check).toHaveAttribute('open','');
-    await expect(check.locator('p')).toContainText('Feedback:');
+   if(i>0) {
+    const checks=page.locator('.esim-check');
+    await expect(checks).toHaveCount(2);
+    for(const check of await checks.all()){
+     await check.locator('summary').focus();
+     await page.keyboard.press('Enter');
+     await expect(check).toHaveAttribute('open','');
+     await expect(check.locator('p')).toContainText('Feedback:');
+    }
+   } else {
+    const href=await page.getByRole('link',{name:'Download the course pack (ZIP)'}).getAttribute('href');
+    const response=await page.request.get(href);
+    expect(response.ok()).toBe(true);
+    expect((await response.body()).subarray(0,2).toString()).toBe('PK');
    }
   }
   expect(errors).toEqual([]);

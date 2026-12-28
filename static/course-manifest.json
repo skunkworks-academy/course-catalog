@@ -19,7 +19,15 @@
       "contentAccess": "public",
       "releaseState": "pilot",
       "assessmentStatus": "facilitated-enquiry-only",
-      "registrationPath": "/course-registration/?course=SWA-ESIM-COMP-101"
+      "registrationPath": "/course-registration/?course=SWA-ESIM-COMP-101",
+      "modules": [
+        {"path": "/courses/esim-compliance-essentials/module-01-ecosystem", "title": "Map the eSIM ecosystem"},
+        {"path": "/courses/esim-compliance-essentials/module-02-standards", "title": "Choose the applicable GSMA specification family"},
+        {"path": "/courses/esim-compliance-essentials/module-03-assurance", "title": "Understand compliance evidence and certification"},
+        {"path": "/courses/esim-compliance-essentials/module-04-trust", "title": "Declare compliance and protect the trust chain"},
+        {"path": "/courses/esim-compliance-essentials/module-05-simphone", "title": "Apply the framework to SIMphone"},
+        {"path": "/courses/esim-compliance-essentials/module-06-capstone", "title": "Compliance readiness capstone"}
+      ]
     },
     {
       "courseId": "SKA-DP-101",
