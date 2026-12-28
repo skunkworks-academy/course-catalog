@@ -16,7 +16,7 @@ export default function RoleCourseNav({courseId, current = 0}: {courseId: string
   const root = `/courses/${course.slug}`;
   const route = (index: number) => index === 0 ? root : `${root}/module-${String(index).padStart(2, '0')}-${course.modules[index - 1][0]}`;
   return <nav className="ghp-course-navigation" aria-label={`${course.title} module navigation`}>
-    <div className="ghp-course-navigation__heading"><strong>{courseId} · Learning pathway</strong><span>{current ? `Module ${current} of ${course.modules.length}` :  `${course.modules.length} guided lessons` }</span></div>
+    <div className="ghp-course-navigation__heading"><strong>{courseId} · Learning pathway</strong><span>{current ? `${courseId === 'SWA-ESIM-COMP-101' ? 'Step' : 'Module'} ${current} of ${course.modules.length}` : courseId === 'SWA-ESIM-COMP-101' ? 'Five modules + capstone' : 'Four guided modules'}</span></div>
     <ol className="ghp-course-navigation__grid">{course.modules.map(([slug, title], index) => <li key={slug}>
       <Link to={route(index + 1)} aria-current={current === index + 1 ? 'page' : undefined} className={current === index + 1 ? 'ghp-course-navigation__active' : ''}>
         <span className="ghp-course-navigation__number">{String(index + 1).padStart(2, '0')}</span><span>{title}</span>

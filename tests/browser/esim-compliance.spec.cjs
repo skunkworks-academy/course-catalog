@@ -8,6 +8,7 @@ for(const theme of ['light','dark']) {
   for(const [i,name] of ['',...modules].entries()){
    await page.emulateMedia({colorScheme:theme});
    await page.goto(i?root+'/module-'+String(i).padStart(2,'0')+'-'+name:root);
+   await page.waitForLoadState('networkidle');
    await page.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
    await expect(page.locator('.esim-course h1')).toBeVisible();
    await expect(page.locator('.esim-status')).toContainText('Independent subject review is pending');
