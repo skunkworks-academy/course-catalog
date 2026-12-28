@@ -25,6 +25,12 @@ import '@site/src/css/esim-course.css';
 
 <p>RSP relies on a trust chain in which eligible participants authenticate using certificates tied to the relevant ecosystem role. A production certificate is not simply a public web certificate. Compliance evidence must be in scope for the named product, version and site. GSMA-recognised certificate issuers have their own onboarding and key-management process.</p>
 
+<h2>Worked example: trust evidence by role</h2>
+
+<div role="region" aria-label="Trust evidence by product role" className="esim-tablewrap" tabIndex={0}><table><thead><tr><th scope="col">Role</th><th scope="col">Production evidence to verify</th><th scope="col">Decision boundary</th></tr></thead><tbody><tr><td>eUICC manufacturer</td><td>Applicable product security, functional and SAS-UP evidence; GSMA confirmation and eligible CI-issued certificate.</td><td>Confirm the exact approved production site, product and release; do not export profile keys.</td></tr>
+<tr><td>SM-DP+ / SM-DS provider</td><td>Applicable functional evidence, SAS-SM site accreditation and confirmation for eligible production certificates.</td><td>Validate the actual service location and change-control scope.</td></tr>
+<tr><td>LPAd / IPA / eIM provider</td><td>Role-specific compliance evidence and applicable confirmation; consult current SGP.24 branch.</td><td>Do not assume the service obtains the same eUICC or subscription-management production certificate.</td></tr></tbody></table></div>
+
 <h3>From readiness to operation</h3>
 
 <ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>Scope</strong><span>Identify product, release, sites and applicable specifications.</span></li>

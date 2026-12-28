@@ -24,7 +24,7 @@ test('eSIM pilot has a unique course, explicit public status, every lesson and s
   assert.ok(doc.includes(found[0].registrationPath));
   assert.ok(doc.includes('Independent subject review is pending.'));
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|<iframe|<script/i.test(doc));
-  if(idx) assert.equal((doc.match(/<details\s/g)||[]).length,2);
+  if(idx) { assert.equal((doc.match(/<details\s/g)||[]).length,2); assert.ok(doc.includes('<table>')); }
   else assert.ok(doc.includes('/downloads/'+slug+'/course-pack.zip'));
   assert.equal((doc.match(/<h1\b/g)||[]).length,1);
  }
