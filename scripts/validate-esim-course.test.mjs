@@ -10,6 +10,9 @@ test('eSIM pilot has a unique course, explicit public status, every lesson and s
  const found=manifest.filter(x=>x.courseId===courseId||x.path===root);
  assert.equal(found.length,1);assert.equal(found[0].contentAccess,'public');assert.equal(found[0].releaseState,'pilot');assert.equal(found[0].assessmentStatus,'facilitated-enquiry-only');
  assert.equal(found[0].registrationPath,'/course-registration/?course='+courseId);
+ assert.deepEqual(found[0].modules.map(m=>m.path),modules.map((m,i)=>root+'/module-'+String(i+1).padStart(2,'0')+'-'+m));
+ const pack='static/downloads/'+slug+'/course-pack.zip';
+ assert.ok(fs.statSync(pack).size>0);
  const sidebar=fs.readFileSync('sidebars.ts','utf8');
  const nav=fs.readFileSync('src/components/RoleCourseNav.tsx','utf8');
  assert.ok(nav.includes(courseId)); assert.ok(nav.includes('course.modules.length'));
@@ -21,6 +24,8 @@ test('eSIM pilot has a unique course, explicit public status, every lesson and s
   assert.ok(doc.includes(found[0].registrationPath));
   assert.ok(doc.includes('Independent subject review is pending.'));
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|<iframe|<script/i.test(doc));
+  if(idx) assert.equal((doc.match(/<details\s/g)||[]).length,2);
+  else assert.ok(doc.includes('/downloads/'+slug+'/course-pack.zip'));
   assert.equal((doc.match(/<h1\b/g)||[]).length,1);
  }
 });
