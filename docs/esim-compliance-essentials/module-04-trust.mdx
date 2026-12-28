@@ -1,0 +1,55 @@
+---
+id: module-04-trust
+slug: /esim-compliance-essentials/module-04-trust
+title: "Module 4 \u2014 Declare compliance and protect the trust chain"
+sidebar_label: "04. Declare compliance and protect the trust chain"
+description: "Declare compliance and protect the trust chain: practical learning, official standards, evidence and reflection."
+hide_title: true
+---
+
+import RoleCourseNav from '@site/src/components/RoleCourseNav';
+import '@site/src/css/esim-course.css';
+
+<div className="esim-course">
+
+<section className="esim-course-intro" aria-labelledby="esim-title">
+<p className="esim-kicker">Telecommunications / SWA-ESIM-COMP-101 / Public pilot</p>
+<h1 id="esim-title">Module 4 — Declare compliance and protect the trust chain</h1>
+<p className="esim-meta">Module 4 of 5 · 10 minutes</p>
+<div className="esim-actions"><a className="esim-primary" href="/courses/esim-compliance-essentials/module-05-simphone">Next lesson</a><a className="esim-secondary" href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></div>
+</section>
+
+<div className="esim-status"><strong>Public pilot.</strong> Independent subject review is pending. This independent course is based on GSMA public material; it does not confer GSMA certification or approval. No learner records, grades, or progress are saved by these pages.</div>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={4} />
+
+<p>RSP relies on a trust chain in which eligible participants authenticate using certificates tied to the relevant ecosystem role. A production certificate is not simply a public web certificate. Compliance evidence must be in scope for the named product, version and site. GSMA-recognised certificate issuers have their own onboarding and key-management process.</p>
+
+<h3>From readiness to operation</h3>
+
+<ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>Scope</strong><span>Identify product, release, sites and applicable specifications.</span></li>
+<li><strong>Demonstrate</strong><span>Complete required security, site and functional evidence.</span></li>
+<li><strong>Declare</strong><span>Use applicable SGP.24 Annex A forms; confirm Annex C.</span></li>
+<li><strong>Confirm</strong><span>GSMA reviews evidence and provides applicable confirmation.</span></li>
+<li><strong>Operate</strong><span>Eligible certificate-bearing roles obtain certificates and maintain compliance.</span></li></ol>
+
+<p>Common consumer declaration examples: Annex A.1 is general product information, A.2 for the device, A.3 for the consumer eUICC, A.4 for SM-DP+, and A.5 for the applicable SM-DS declaration. IoT roles and newer branches may use different forms; always verify the current templates. eUICC manufacturers and SM-DP+/SM-DS providers can become eligible for GSMA CI-issued production certificates after the applicable process. LPA, IPA and eIM providers have role-dependent confirmation processes and do not automatically receive those same certificates.</p>
+
+<p><strong>Testing:</strong> Official test certificate arrangements can support approved pre-compliance interoperability work. Test certificates are not production authorisation; never use production SIM credentials, activation codes or private keys in a training lab. Plan certificate renewal, security patch impact assessment and site/functional reassessment for product changes.</p>
+
+<div className="esim-lab"><h3>Exercise 4 · assemble a declaration checklist</h3><ol><li>List exact product and release, role and applicable architecture/test versions.</li>
+<li>Record the applicable annex, evidence identifiers, site status, document owner and renewal/expiry dates; unknowns stay blank.</li>
+<li>Write a change-control gate: any role, release, site or certificate change triggers applicability review before release.</li></ol><p><strong>Evidence to keep:</strong> A checklist, not a submitted compliance declaration. No keys or personal identifiers retained.</p><p className="esim-small">Cleanup: keep the worksheet only; discard secret-bearing notes. This exercise does not access or change a live subscription.</p></div>
+
+<details className="esim-check"><summary>Knowledge check · Does a test certificate permit a commercial service to connect to a live operator?</summary><p><strong>Feedback:</strong> No. It supports authorised testing only. Commercial operation requires the applicable production compliance, trust credentials and operator authorisation.</p></details>
+
+<ul className="esim-sources"><li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/compliance/">GSMA eSIM compliance overview</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v2-7/">SGP.24 v2.7 and Annexes A/C</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v3-2-1/">SGP.24 v3.2.1 and Annexes A/C</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma-root-ci/">GSMA eSIM certificate issuers and test certificates</a></li></ul>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={4} />
+
+<p><a href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></p>
+
+</div>

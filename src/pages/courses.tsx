@@ -118,6 +118,21 @@ const deliveryStyles = [
 ];
 
 const publishedCourses: CatalogCourse[] = [
+
+  {
+    courseId: 'SWA-ESIM-COMP-101',
+    title: 'GSMA eSIM Compliance Essentials',
+    deliveryMode: 'Self-Paced',
+    category: 'Telecommunications and mobile networks',
+    level: 'Foundation',
+    estimatedEffort: '60 minutes (estimated)',
+    description: 'Five practical modules covering remote SIM provisioning, GSMA standards, security and functional assurance, declarations, certificates and a SIMphone feasibility case study.',
+    route: '/courses/esim-compliance-essentials',
+    contentStatus: 'Public pilot; independent subject review pending; facilitated assessment by enquiry only.',
+    registrationPath: '/course-registration/?course=SWA-ESIM-COMP-101',
+    source: 'published',
+  },
+
   {
     courseId: 'SKA-DP-101',
     title: 'Cluster operations with IBM Storage Defender Data Protect',

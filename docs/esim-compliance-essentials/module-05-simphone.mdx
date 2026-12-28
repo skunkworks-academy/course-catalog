@@ -1,0 +1,57 @@
+---
+id: module-05-simphone
+slug: /esim-compliance-essentials/module-05-simphone
+title: "Module 5 \u2014 Apply the framework to SIMphone"
+sidebar_label: "05. Apply the framework to SIMphone"
+description: "Apply the framework to SIMphone: practical learning, official standards, evidence and reflection."
+hide_title: true
+---
+
+import RoleCourseNav from '@site/src/components/RoleCourseNav';
+import '@site/src/css/esim-course.css';
+
+<div className="esim-course">
+
+<section className="esim-course-intro" aria-labelledby="esim-title">
+<p className="esim-kicker">Telecommunications / SWA-ESIM-COMP-101 / Public pilot</p>
+<h1 id="esim-title">Module 5 — Apply the framework to SIMphone</h1>
+<p className="esim-meta">Module 5 of 5 · 8 minutes</p>
+<div className="esim-actions"><a className="esim-primary" href="/courses/esim-compliance-essentials/module-06-capstone">Next lesson</a><a className="esim-secondary" href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></div>
+</section>
+
+<div className="esim-status"><strong>Public pilot.</strong> Independent subject review is pending. This independent course is based on GSMA public material; it does not confer GSMA certification or approval. No learner records, grades, or progress are saved by these pages.</div>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={5} />
+
+<p>Skunkworks SIMphone explores whether a software-native client could place calls and send SMS using an AirMobile number without an additional phone or physical gateway. The design must distinguish <strong>app-level communications</strong> from <strong>subscriber network service</strong>. GSMA RSP is a way to manage profiles, not a general voice/SMS gateway.</p>
+
+<div role="region" aria-label="Reference table" className="esim-tablewrap" tabIndex={0}><table><thead><tr><th scope="col">Candidate approach</th><th scope="col">What would be required</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Web/desktop VoIP</td><td>Authorised SIP/IMS or telephony API from carrier/partner; number routing rights; security.</td><td>Feasible as app architecture if operator supports it; not a native AirMobile eSIM claim.</td></tr>
+<tr><td>OS-managed eSIM</td><td>A supported device and platform provisioning path with approved eUICC, LPA and modem.</td><td>Not independent of secure device hardware.</td></tr>
+<tr><td>Software-native RSP endpoint</td><td>A permitted secure implementation matching relevant product roles, specifications, certifications and operator support.</td><td>Research hypothesis; not proven for AirMobile.</td></tr>
+<tr><td>Read-only conceptual prototype</td><td>UI, contract and capability checks; no real subscription secrets, provisioning or calls.</td><td>Safe design-stage deliverable, not live telephony.</td></tr></tbody></table></div>
+
+<p>Afrihost's public AirMobile documentation requires an eSIM-compatible device. It does not establish that an arbitrary browser/server can install the subscription or access its number via SIP. Do not assume that an operator must expose voice or SMS APIs, support remote profiles on a software-only endpoint, or permit an alternative routing mechanism. For network voice, SMS, emergency calling, identity, carrier agreements and local regulation, separate review is required.</p>
+
+<h3>Decision tree: the compliant next step</h3>
+
+<ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>Does an operator offer the permitted interface?</strong><span>If yes, confirm exact capability, contract and number identity.</span></li>
+<li><strong>Does the app implement RSP?</strong><span>If yes, identify role and applicable compliance evidence.</span></li>
+<li><strong>Is a supported secure endpoint necessary?</strong><span>If yes, document the dependency; do not remove security boundary.</span></li>
+<li><strong>Can live use be authorised?</strong><span>Only proceed after approvals; otherwise record blocked/unknown.</span></li></ol>
+
+<div className="esim-lab"><h3>Exercise 5 · operator feasibility brief</h3><ol><li>Use the AirMobile public support page and GSMA architecture as inputs.</li>
+<li>Write four questions for operator engineering: supported endpoint/eUICC, permitted activation procedure, official voice/SMS interfaces, and authorisation/testing requirements.</li>
+<li>Record a go/no-go criterion: live test is permitted only after the operator confirms path and approved test environment; unknowns remain unverified.</li></ol><p><strong>Evidence to keep:</strong> One-page design decision with constraints, owner and next verification, not a claim of a live call.</p><p className="esim-small">Cleanup: keep the worksheet only; discard secret-bearing notes. This exercise does not access or change a live subscription.</p></div>
+
+<details className="esim-check"><summary>Knowledge check · Can you reuse a real AirMobile activation QR inside a software SIM emulator to claim a successful eSIM integration?</summary><p><strong>Feedback:</strong> No. The QR is not proof of authorisation or compatible secure hardware. Do not copy or extract subscriber credentials or attempt to bypass required trust and network controls. Validate the supported interface with the operator first.</p></details>
+
+<ul className="esim-sources"><li><a href="https://help.afrihost.com/entry/afrihost-airmobile-explained/">Afrihost AirMobile product and device requirements</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/compliance/">GSMA eSIM compliance overview</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.21-v2.6.pdf">SGP.21 v2.6 consumer architecture (illustrative reference)</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma-root-ci/">GSMA eSIM certificate issuers and test certificates</a></li></ul>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={5} />
+
+<p><a href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></p>
+
+</div>

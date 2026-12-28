@@ -1,0 +1,58 @@
+---
+id: module-02-standards
+slug: /esim-compliance-essentials/module-02-standards
+title: "Module 2 \u2014 Choose the applicable GSMA specification family"
+sidebar_label: "02. Choose the applicable GSMA specification family"
+description: "Choose the applicable GSMA specification family: practical learning, official standards, evidence and reflection."
+hide_title: true
+---
+
+import RoleCourseNav from '@site/src/components/RoleCourseNav';
+import '@site/src/css/esim-course.css';
+
+<div className="esim-course">
+
+<section className="esim-course-intro" aria-labelledby="esim-title">
+<p className="esim-kicker">Telecommunications / SWA-ESIM-COMP-101 / Public pilot</p>
+<h1 id="esim-title">Module 2 — Choose the applicable GSMA specification family</h1>
+<p className="esim-meta">Module 2 of 5 · 12 minutes</p>
+<div className="esim-actions"><a className="esim-primary" href="/courses/esim-compliance-essentials/module-03-assurance">Next lesson</a><a className="esim-secondary" href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></div>
+</section>
+
+<div className="esim-status"><strong>Public pilot.</strong> Independent subject review is pending. This independent course is based on GSMA public material; it does not confer GSMA certification or approval. No learner records, grades, or progress are saved by these pages.</div>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={2} />
+
+<p>Compliance starts with the product role and specification family, not with the newest-looking document number. GSMA publishes separate RSP architectures for consumer devices, constrained IoT devices and legacy machine-to-machine deployments. The version branch determines applicable tests and evidence.</p>
+
+<div role="region" aria-label="Reference table" className="esim-tablewrap" tabIndex={0}><table><thead><tr><th scope="col">Family</th><th scope="col">Architecture / technical</th><th scope="col">Test &amp; compliance</th></tr></thead><tbody><tr><td>Consumer</td><td>SGP.21 / SGP.22</td><td>SGP.23 tests; SGP.24 process</td></tr>
+<tr><td>IoT</td><td>SGP.31 / SGP.32</td><td>SGP.33 tests; SGP.24 process for applicable 1.x IoT branch</td></tr>
+<tr><td>Legacy M2M</td><td>SGP.01 / SGP.02</td><td>SGP.11 tests; SGP.16 compliance</td></tr></tbody></table></div>
+
+<h3>Version decision</h3>
+
+<ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>1 · Classify</strong><span>Consumer, IoT, M2M or app outside RSP.</span></li>
+<li><strong>2 · Pin the branch</strong><span>Match implemented architecture and technical version.</span></li>
+<li><strong>3 · Check Annex C</strong><span>Confirm compatible test versions and active dates.</span></li>
+<li><strong>4 · Record evidence</strong><span>Record document version, product role, release and owner.</span></li></ol>
+
+<p>Source baseline verified 28 December 2026: GSMA lists SGP.24 v2.7 (17 July 2026) for the 2.x consumer / 1.x IoT branches and v3.2.1 (28 July 2025) for the 3.x consumer branch as active. Reconfirm the applicable Annex C and active version register before any formal submission; do not mix incompatible branch requirements. Earlier architecture PDFs are background, not authority for a different release.</p>
+
+<p><strong>Worked explanation:</strong> A consumer mobile UI that actually implements an LPAd belongs in the consumer pathway. A headless IoT deployment may instead use an IPA (IoT Profile Assistant) and eIM (eSIM IoT Remote Manager). A normal VoIP app may not implement an RSP product role at all.</p>
+
+<div className="esim-lab"><h3>Exercise 2 · select a baseline</h3><ol><li>Review the official active-version table and SGP.24 Annex C for the family you selected.</li>
+<li>Write the candidate component, specification branch, test suite, release and evidence owner.</li>
+<li>Mark each unsupported assumption as N/A or unknown. Explain what would change your classification.</li></ol><p><strong>Evidence to keep:</strong> A one-row applicability record with source URLs and check date.</p><p className="esim-small">Cleanup: keep the worksheet only; discard secret-bearing notes. This exercise does not access or change a live subscription.</p></div>
+
+<details className="esim-check"><summary>Knowledge check · Can you use an IoT test suite to demonstrate a consumer device is compliant?</summary><p><strong>Feedback:</strong> Not by default. The applicable architecture, implementation and role determine the required test suite and declaration; consult the matching Annex C.</p></details>
+
+<ul className="esim-sources"><li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/esim-specification/">GSMA Consumer and IoT specifications / active versions</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v2-7/">SGP.24 v2.7 and Annexes A/C</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-24-rsp-compliance-process-v3-2-1/">SGP.24 v3.2.1 and Annexes A/C</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/esim-m2m-specifications/">GSMA legacy M2M specifications</a></li></ul>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={2} />
+
+<p><a href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></p>
+
+</div>

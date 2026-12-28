@@ -1,0 +1,61 @@
+---
+id: module-01-ecosystem
+slug: /esim-compliance-essentials/module-01-ecosystem
+title: "Module 1 \u2014 Map the eSIM ecosystem"
+sidebar_label: "01. Map the eSIM ecosystem"
+description: "Map the eSIM ecosystem: practical learning, official standards, evidence and reflection."
+hide_title: true
+---
+
+import RoleCourseNav from '@site/src/components/RoleCourseNav';
+import '@site/src/css/esim-course.css';
+
+<div className="esim-course">
+
+<section className="esim-course-intro" aria-labelledby="esim-title">
+<p className="esim-kicker">Telecommunications / SWA-ESIM-COMP-101 / Public pilot</p>
+<h1 id="esim-title">Module 1 — Map the eSIM ecosystem</h1>
+<p className="esim-meta">Module 1 of 5 · 10 minutes</p>
+<div className="esim-actions"><a className="esim-primary" href="/courses/esim-compliance-essentials/module-02-standards">Next lesson</a><a className="esim-secondary" href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></div>
+</section>
+
+<div className="esim-status"><strong>Public pilot.</strong> Independent subject review is pending. This independent course is based on GSMA public material; it does not confer GSMA certification or approval. No learner records, grades, or progress are saved by these pages.</div>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={1} />
+
+<p>An eSIM subscription is a digital operator profile installed in an <strong>eUICC</strong>, a secure element capable of storing and managing profiles. The profile, the secure element, the application that requests provisioning and the radio connection are different things. An eSIM is not a QR image that can be imported into arbitrary software. The activation information helps the supported provisioning system find the correct subscription.</p>
+
+<h3>Who does what?</h3>
+
+<ol aria-label="Conceptual learning diagram" className="esim-flow"><li><strong>Mobile operator / MVNO</strong><span>Offers service; manages subscriber entitlement.</span></li>
+<li><strong>SM-DP+</strong><span>Prepares and delivers bound profile packages.</span></li>
+<li><strong>LPA + optional SM-DS</strong><span>User-facing profile management; discovery can help locate the server.</span></li>
+<li><strong>eUICC</strong><span>Authenticates RSP server; holds and protects installed profiles.</span></li>
+<li><strong>Modem + network</strong><span>Registers to cellular network and supports only authorised services.</span></li></ol>
+
+<p className="esim-small">Conceptual roles, not a packet-level implementation. The LPA mediates profile management; the eUICC and SM-DP+ establish authenticated provisioning. Network registration is a separate operation.</p>
+
+<div role="region" aria-label="Reference table" className="esim-tablewrap" tabIndex={0}><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>EID</td><td>Identifier for the eUICC.</td></tr>
+<tr><td>ICCID</td><td>Identifier of a SIM profile.</td></tr>
+<tr><td>IMSI</td><td>Subscriber identity used in network operations; sensitive.</td></tr>
+<tr><td>LPA</td><td>Local Profile Assistant. Manages profile download, enablement and related operations.</td></tr>
+<tr><td>SM-DS</td><td>Subscription Manager Discovery Server; optional discovery role.</td></tr>
+<tr><td>RSP</td><td>Remote SIM Provisioning; profile lifecycle, not a telephone calling API.</td></tr></tbody></table></div>
+
+<p><strong>Worked explanation:</strong> Installing a plan onto a compatible phone can provision the subscription without physically inserting a card. The phone still uses a secure eUICC and cellular modem. A browser receiving an activation string cannot replace those endpoints.</p>
+
+<div className="esim-lab"><h3>Exercise 1 · draw the boundary</h3><ol><li>On paper draw a user interface, an operator, SM-DP+, LPA, secure eUICC and cellular network.</li>
+<li>Trace the profile download separately from a network call.</li>
+<li>Label which components a software-only softphone currently controls; leave unknown components blank/N/A.</li></ol><p><strong>Evidence to keep:</strong> A labelled diagram with two flows and an explicit unknowns list.</p><p className="esim-small">Cleanup: keep the worksheet only; discard secret-bearing notes. This exercise does not access or change a live subscription.</p></div>
+
+<details className="esim-check"><summary>Knowledge check · Does the activation QR contain an exportable, reusable SIM?</summary><p><strong>Feedback:</strong> No. It provides activation information. Successful installation requires an appropriate secure endpoint and authorised provisioning; installed profiles and secret keys are not exportable under consumer architecture requirements.</p></details>
+
+<ul className="esim-sources"><li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/compliance/">GSMA eSIM compliance overview</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.21-v2.6.pdf">SGP.21 v2.6 consumer architecture (illustrative reference)</a></li>
+<li><a href="https://help.afrihost.com/entry/afrihost-airmobile-explained/">Afrihost AirMobile product and device requirements</a></li></ul>
+
+<RoleCourseNav courseId="SWA-ESIM-COMP-101" current={1} />
+
+<p><a href="https://www.skunkworksacademy.com/course-registration/?course=SWA-ESIM-COMP-101">Enquire about facilitated training</a></p>
+
+</div>
